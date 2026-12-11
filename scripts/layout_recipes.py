@@ -364,6 +364,12 @@ summary{{cursor:pointer;font-weight:700;font-size:15px}}
 .lightzone .tier{{background:var(--card);border-color:var(--line)}}
 .lightzone .tier .price{{color:var(--night)}}
 @media (max-width:900px){{.bento{{grid-template-columns:1fr 1fr}}.cell.main{{grid-column:span 2}}}}
+@supports (container-type: inline-size){{
+  /* 0.35 断点戏剧:窄容器=工程文档式堆叠(主角格先行) */
+  @container (max-width: 720px){{
+    .bento{{grid-template-columns:1fr}} .cell.main{{grid-column:span 1;grid-row:span 1}}
+  }}
+}}
 """
     bento = []
     cells = [("main", "离线优先的配色引擎", "四道机械闸不过不交付;检查全部本地完成,零联网。",
@@ -444,6 +450,12 @@ def build_swiss_poster(t):
 .bigquote{padding:96px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
 .bigquote p{font:700 clamp(28px,4.4vw,52px)/1.35 var(--serif);max-width:22ch}
 @media (max-width:900px){.sec3x9,.sec9x3{grid-template-columns:1fr}.poster .cta{position:static;margin-top:24px}}
+@supports (container-type: inline-size){
+  /* 0.35 断点戏剧:窄容器列向单栏,幽灵序号回到文首(海报语法垂直化) */
+  @container (max-width: 720px){
+    .sec3x9,.sec9x3{display:flex;flex-direction:column-reverse;gap:20px}
+  }
+}
 """
     html = f"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{t["BRAND"]}</title>
@@ -507,6 +519,12 @@ def build_editorial_mag(t):
 .tri{{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}}
 .close-bar{{background:var(--night);color:var(--pale)}}
 @media (max-width:900px){{.offset{{grid-template-columns:1fr}}.tri{{grid-template-columns:1fr}}.bleed{{height:48vh}}}}
+@supports (container-type: inline-size){{
+  /* 0.35 断点戏剧:窄容器=单栏文章流,三联图版纵排 */
+  @container (max-width: 720px){{
+    .offset{{grid-template-columns:1fr}} .tri{{grid-template-columns:1fr;gap:16px}}
+  }}
+}}
 """
     html = f"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{t["BRAND"]}</title>

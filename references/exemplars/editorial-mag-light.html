@@ -94,6 +94,12 @@ figcaption{font:400 12px/1.6 var(--mono);letter-spacing:.05em;color:var(--ink2);
 .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .close-bar{background:var(--night);color:var(--pale)}
 @media (max-width:900px){.offset{grid-template-columns:1fr}.tri{grid-template-columns:1fr}.bleed{height:48vh}}
+@supports (container-type: inline-size){
+  /* 0.35 断点戏剧:窄容器=单栏文章流,三联图版纵排 */
+  @container (max-width: 720px){
+    .offset{grid-template-columns:1fr} .tri{grid-template-columns:1fr;gap:16px}
+  }
+}
 </style></head><body>
 <div style='display:flex;height:5px' aria-hidden='true'><span style='flex:1;background:#585B56'></span><span style='flex:1;background:#4F4335'></span><span style='flex:1;background:#EA526F'></span><span style='flex:1;background:#EE959C'></span><span style='flex:1;background:#F3E7D4'></span></div>
 <div class="bleed">
