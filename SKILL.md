@@ -1,5 +1,5 @@
 ---
-version: 0.39.0
+version: 0.40.0
 name: aesthete-agent
 description: Color palette generation, frontend aesthetics, UI color schemes — mechanically validated color output for UI/HTML, SVG slides, video covers, charts and posters. An 119-palette evidence library matched by register, OKLCH harmony generation, luminance ramps and image extraction; 60-30-10 role mapping with semantic colors; a 5-dimension scorecard plus WCAG contrast, color-blind simulation and AI-slop detection as four mechanical gates; card and six-scene visualizer previews; a preference-learning profile that evolves with every verdict. Named theme packs, full contrast matrices, CB-safe data-viz palettes, five-lens critique reports, and APCA (WCAG 3 draft) perceptual contrast included. Pure stdlib, offline. Skip when pure text layout, translation or polishing, copywriting, or any task unrelated to color and frontend aesthetics. Trigger words — color palette, color scheme, palette generation, frontend aesthetics, UI color, design aesthetics, hex, contrast, WCAG, color blind, visual taste, aesthete-agent.
 ---
@@ -75,7 +75,7 @@ Principle: **defaults are the product** — these ship as engine output, don't h
 | Motion grammar | `references/motion.md` - entry choreography (stagger 60-120ms, end state = no-motion, pixel-verified), hover feedback (translateY <= 4px + shadow, 150-220ms, scale/rotate banned), scroll-driven (inside @supports only, base state = full feature), dosage caps; audit checks motion_scale_hover / motion_lag | Static screenshots verify end states only; timing comes from rendered experiments | motion.md |
 | Typography aesthetics | `references/typography-aesthetics.md` — font temperament spectrum, CJK x Latin pairing table (each pair rendered-verified), fake-bold ban (800/900 without @font-face = FAIL; degradation chain: subset Black > system VF > 700 cap), display-drama rules (ratio 1.414 sweet spot, giant-type trinity), and the --fonts asset pipeline spec | Health rules live in cjk-typography.md; this file decides what looks designed | cjk-typography.md |
 | Quantified rationale | `narrate --palette/--theme` turns the measured report gates into a bilingual numbers-only rationale (contrast pair, blind sims, slop scan, score, fingerprint) ready to forward | Every number traces to the report; templates add no adjectives | critique.md |
-| Exemplar injection | `exemplar --kind landing --register light` retrieves a render-reviewed, gate-passed exemplar page (five recipes x five boards, kind/register metadata in header) — code to imitate-adapt: swap colors to your declared tokens, replace content with real copy | Exemplars teach structure and dosage; zero-hit retrieval is an explicit error, never a guess | layout-composition.md |
+| Taste reference (start here) | `docs/demo/showcase.html` — ten showcase-grade scenes (device mockups, evidence badges, real content density, designed compositions). **This is the design bar**: start from this level of craft or from `scene`, then design; new accepted designs are appended to the showcase | No fixture library: copying any gate sample produces generic pages; showcase is the taste reference | critique.md |
 | Targeted patches | `patch page.html --palette ... [--apply]` turns audit findings into literal search/replace pairs (muddy-background tint, font floor, CJK tracking, contrast pairs); `--apply` makes a byte-identical .bak, applies, re-audits | Literal patches apply only where the string truly exists — everything else degrades to manual guidance | render-loop.md |
 | Render loop checklist | `loop page.html --palette ...` emits the executable review loop: pre-render gates, full-viewport per-screen screenshot rules, qc reconciliation line, five lenses, stop conditions (max 5 rounds) | Gate-green is not done; the loop is the unit of work, not a single render | render-loop.md |
 | Visualizer scenes + SVG recolor | 10 realistic scenes (mobile / landing / dashboard / branding / typography / pattern / chart / product card / email / editorial) with derived roles, legibility gates and a text ladder; SVG recolor via slot inventory (design's own colors mapped by rank, pure black/white kept), `--shuffle N` renders N permutations with a comparison grid | Scene mockups are decision aids, not production UI | critique.md |
@@ -157,7 +157,7 @@ Gate chain:
 |---|---|---|
 | 1 palette | `score` | 5 dims + profile violations |
 | 2 build | any | — |
-| 3 HTML discipline | `lint_page` | drift/bans/font floor/dosage |
+| 3 HTML discipline | `lint_page` | drift/bans/font floor/dosage/a11y/perf/motion |
 | 4 render evidence | `render_probe.js` + `lint_page --render` | measured theme/dosage/contrast/font |
 | 5 candidates | `make_variants` | ≥2-candidate comparison sheet |
 | 6 five-lens screenshots | human + agent | eye order/density/composition |

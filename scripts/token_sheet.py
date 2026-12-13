@@ -19,7 +19,9 @@ from scaffold_kit import derive, _contrast, _mix  # noqa: E402
 SPACE_SCALE = [4, 8, 12, 16, 24, 32, 48, 64, 96, 128]
 RADII = [("sm", 8), ("md", 12), ("lg", 16), ("xl", 24)]
 MOTION = [("dur-1", "150ms"), ("dur-2", "300ms"), ("dur-3", "600ms"),
-          ("ease-out", "cubic-bezier(.2,.6,.2,1)")]
+          ("ease-out", "cubic-bezier(.2,.6,.2,1)"),
+          ("ease-in-out", "cubic-bezier(.65,0,.35,1)"),
+          ("ease-enter", "cubic-bezier(.16,1,.3,1)")]
 FONTS = [
     ("font-serif", "'Noto Serif SC','Source Han Serif SC','Songti SC',Georgia,serif"),
     ("font-sans", "-apple-system,'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif"),

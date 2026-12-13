@@ -21,6 +21,8 @@
   6. --render evidence.json — 渲染级证据(render_probe.js 采集):主题 vs 档案、
      强调色剂量(areaRatio vs accent_max)、实测最小字号、最差对比对;
      缺 evidence 时剂量闸显式 [SKIP](点名未测什么、怎么补),绝不静默(AE-N3)。
+  7. 动效纪律(0.40) — 有 animation/transition 必须有 prefers-reduced-motion 退场;
+     时长 >600ms、transition:all、无退场的无限循环、view-transition-name 重名。
 
 裁决:P0 存在或 P1>=1 即 exit 1(0.24 默认严;--lenient 过渡口径 P1>=2 ——
 AE-N2 裁决(2026-11-18):旧 n_p1>=2 把"恰好 1 条 P1"永久吞成 rc=0,闸有牙被退出码口径阉掉;
@@ -389,6 +391,33 @@ def main():
     all_sizes = list(used_sizes) + list(ghost_sizes)
     if len(set(all_sizes)) > 10:
         findings.append(("P2", f"性能预算: 字号档位 {len(set(all_sizes))} 档 > 10(收敛到模块字阶)"))
+
+    # ---- 0.40 动效纪律闸(有动效才判;注释先剥离,避免 token 用法注释冒充退场规则) ----
+    css_all = "\n".join(css_blocks) + "\n" + " ".join(re.findall(r'style="([^"]+)"', html))
+    css_nc = re.sub(r"/\*.*?\*/", " ", css_all, flags=re.S)
+    has_motion = bool(re.search(r"(?:^|[;{])\s*(?:animation|transition)(?:-[a-z-]+)?\s*:", css_nc, re.I))
+    has_vt = bool(re.search(r"view-transition-name\s*:", css_nc, re.I))
+    has_starting = bool(re.search(r"@starting-style\b", css_nc, re.I))
+    rm_guard = bool(re.search(r"@media[^{]*prefers-reduced-motion\s*:\s*reduce", css_nc, re.I))
+    if has_motion or has_vt or has_starting:
+        if has_motion and not rm_guard:
+            findings.append(("P1", "动效: 有 animation/transition 但缺 @media (prefers-reduced-motion:reduce) 退场规则(前庭安全)"))
+        times = []
+        for m in re.finditer(r"(?:^|[;{])\s*(?:animation|transition)(?:-[a-z-]+)?\s*:([^;}]+)", css_nc, re.I):
+            for num, unit in re.findall(r"(\d+(?:\.\d+)?)(ms|s)\b", m.group(1), re.I):
+                times.append(float(num) * (1000.0 if unit.lower() == "s" else 1.0))
+        if times and max(times) > 600:
+            findings.append(("P2", f"动效: 声明时长 {max(times):.0f}ms > 600ms 上界(默认节奏 150/300/600;长动效须有理由)"))
+        if re.search(r"transition\s*:\s*all\b", css_nc, re.I):
+            findings.append(("P2", "动效: transition:all(不可预测且拖性能;列出具体属性)"))
+        if not rm_guard and re.search(r"animation[^;}]*\binfinite\b", css_nc, re.I):
+            findings.append(("P1", "动效: 无限循环动画无 reduced-motion 退场(前庭安全硬项)"))
+        vt_names = re.findall(r"view-transition-name\s*:\s*([A-Za-z_][\w-]*)", css_nc, re.I)
+        dup = sorted({n for n in vt_names if n.lower() != "none" and vt_names.count(n) > 1})
+        if dup:
+            findings.append(("P1", f"动效: view-transition-name 重名 {', '.join(dup)}(同名元素会互相吞并过渡)"))
+        if has_starting and not rm_guard:
+            findings.append(("P2", "动效: @starting-style 入场无 reduced-motion 退场"))
 
     order = {"P0": 0, "P1": 1, "P2": 2, "P3": 3}
     for sev, msg in sorted(findings, key=lambda t: order[t[0]]):

@@ -2221,23 +2221,6 @@ def cmd_narrate(args):
     sys.exit(0 if verdict == "PASS" else 1)
 
 
-def cmd_exemplar(args):
-    """范例库检索注入(0.16):渲染评审+四闸验证过的配方快照按 kind/register 检索。
-    调研定案:范例代码注入 ≥ token 表 > 可判定禁令;检索零命中显式报错不猜。"""
-    try:
-        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-        import exemplar_kit
-    except ImportError as e:
-        print(f"缺 exemplar_kit: {e}", file=sys.stderr)
-        sys.exit(2)
-    body, err = exemplar_kit.emit(kind=args.kind, register=args.register, list_only=args.list)
-    if err:
-        print(err, file=sys.stderr)
-        sys.exit(2)
-    print(body)
-    sys.exit(0)
-
-
 def cmd_patch(args):
     """定点修改(0.16):audit findings → 字面 search/replace 对;--apply 备份 .bak 后直修并复检。
     检查结果不再只是散文——机械类(脏色大底/字号下限/中文负字距/对比对)当场修,
@@ -2648,13 +2631,6 @@ def main():
                    help="0.36:追加黄金默认值段(双语七维默认+本板实测对照)")
     s.add_argument("--out", default=None, help="输出 md 路径")
     s.set_defaults(fn=cmd_narrate)
-
-    s = sub.add_parser("exemplar")
-    s.add_argument("--kind", default=None,
-                   help="页面类型: landing/tech-landing/poster/editorial/narrative")
-    s.add_argument("--register", default=None, choices=["light", "dark"], help="明暗语域")
-    s.add_argument("--list", action="store_true", help="只列范例目录")
-    s.set_defaults(fn=cmd_exemplar)
 
     s = sub.add_parser("patch")
     s.add_argument("page", help="页面 HTML")
