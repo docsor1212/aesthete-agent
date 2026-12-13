@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""test_v03800 — 0.38 无障碍语义闸(lint_page)。"""
+"""test_v03800/03900 — 0.38 无障碍语义闸 + 0.39 性能预算闸(lint_page)。"""
 import os
 import subprocess
 import sys
@@ -53,6 +53,25 @@ class TestA11yGate(unittest.TestCase):
         r = lint(w("frag.html", "<div><h1>t</h1></div>" + \
                    '<style>body{background:#EFF6E0}</style>'))
         self.assertNotIn("无障碍", r.stdout)
+
+
+class TestPerfBudget(unittest.TestCase):
+    def test_oversize_css_p2(self):
+        big = ".x%d{color:#01161E;padding:1px}" * 900
+        html = DOC.replace("p{font-size:13px}", "p{font-size:13px}" + big % tuple(range(900)))
+        r = lint(w("big.html", html))
+        self.assertIn("性能预算", r.stdout)
+        self.assertIn("规则数", r.stdout)
+
+    def test_many_font_steps_p2(self):
+        steps = "".join(f".f{i}{{font-size:{13 + i}px}}" for i in range(12))
+        html = DOC.replace("p{font-size:13px}", "p{font-size:13px}" + steps)
+        r = lint(w("steps.html", html))
+        self.assertIn("字号档位", r.stdout)
+
+    def test_normal_page_no_budget_noise(self):
+        r = lint(w("ok2.html", DOC))
+        self.assertNotIn("性能预算", r.stdout)
 
 
 if __name__ == "__main__":
