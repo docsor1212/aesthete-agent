@@ -439,6 +439,46 @@ def main():
     if platform:
         print(f"[INFO] 平台闸: 命中 {len(platform)} 条现代特性风险(Baseline 分级)")
 
+    # ---- 0.42 无障碍 2.2(静态可判项;WCAG 2.2 AA 硬基线,APCA 只做建议) ----
+    a11y = []
+    for m in re.finditer(r"<img\b([^>]*)>", html, re.I):
+        attrs = m.group(1)
+        if re.search(r"\balt\s*=", attrs, re.I):
+            continue
+        if re.search(r"\b(?:aria-hidden\s*=\s*[\"']?true|role\s*=\s*[\"']?presentation)", attrs, re.I):
+            continue
+        a11y.append(("P1", "无障碍 2.2: <img> 缺 alt(装饰图用 alt=\"\" 或 aria-hidden;1.1.1)"))
+        break
+    if re.search(r":focus\b[^{]*\{[^}]*outline\s*:\s*(?:none|0)\b", css_nc, re.I) \
+            and not re.search(r":focus-visible", css_nc, re.I):
+        a11y.append(("P1", "无障碍 2.2: :focus 去掉 outline 且无 :focus-visible 替代(2.4.7 焦点可见)"))
+    for m in re.finditer(r"<input\b([^>]*)>", html, re.I):
+        a = m.group(1)
+        if re.search(r"type\s*=\s*[\"']?password", a, re.I) and re.search(r"autocomplete\s*=\s*[\"']?off", a, re.I):
+            a11y.append(("P2", "无障碍 2.2: 密码框 autocomplete=off(阻断密码管理器;3.3.8)"))
+        if re.search(r"onpaste\s*=\s*[\"']?\s*return\s+false", a, re.I):
+            a11y.append(("P1", "无障碍 2.2: 输入框禁用粘贴(阻断密码管理器/OTP;3.3.8)"))
+        if re.search(r"inputmode\s*=\s*[\"']?numeric", a, re.I) \
+                and not re.search(r"autocomplete\s*=\s*[\"']?one-time-code", a, re.I) \
+                and re.search(r"maxlength\s*=\s*[\"']?[4-8]\b", a, re.I):
+            a11y.append(("P2", "无障碍 2.2: 疑似 OTP 输入缺 autocomplete=one-time-code(3.3.8)"))
+    for m in re.finditer(r"([^{}]+)\{([^{}]*)\}", css_nc):
+        sel, body = m.group(1), m.group(2)
+        if not re.search(r"(?:^|[\s,>+~])(?:a|button)(?:$|[\s,.:#\[])", sel):
+            continue
+        w = re.search(r"(?:^|;)\s*width\s*:\s*(\d+(?:\.\d+)?)px", body)
+        h = re.search(r"(?:^|;)\s*height\s*:\s*(\d+(?:\.\d+)?)px", body)
+        if (w and float(w.group(1)) < 24) or (h and float(h.group(1)) < 24):
+            a11y.append(("P2", f"无障碍 2.2: 交互目标 <24px({sel.strip()[:28]};2.5.8 AA)"))
+            break
+    if re.search(r"position\s*:\s*(?:sticky|fixed)", css_nc, re.I) \
+            and re.search(r"(?:^|[;{])\s*top\s*:\s*0", css_nc, re.I) \
+            and not re.search(r"scroll-padding-top\s*:", css_nc, re.I):
+        a11y.append(("P2", "无障碍 2.2: 固定/粘性顶栏但无 scroll-padding-top(锚点聚焦可能被遮挡;2.4.11)"))
+    findings.extend(a11y)
+    if a11y:
+        print(f"[INFO] 无障碍 2.2 闸: 命中 {len(a11y)} 条")
+
     order = {"P0": 0, "P1": 1, "P2": 2, "P3": 3}
     for sev, msg in sorted(findings, key=lambda t: order[t[0]]):
         print(f"[{sev}] {msg}")

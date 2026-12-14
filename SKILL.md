@@ -1,5 +1,5 @@
 ---
-version: 0.41.0
+version: 0.42.0
 name: aesthete-agent
 description: Color palette generation, frontend aesthetics, UI color schemes — mechanically validated color output for UI/HTML, SVG slides, video covers, charts and posters. An 119-palette evidence library matched by register, OKLCH harmony generation, luminance ramps and image extraction; 60-30-10 role mapping with semantic colors; a 5-dimension scorecard plus WCAG contrast, color-blind simulation and AI-slop detection as four mechanical gates; card and six-scene visualizer previews; a preference-learning profile that evolves with every verdict. Named theme packs, full contrast matrices, CB-safe data-viz palettes, five-lens critique reports, and APCA (WCAG 3 draft) perceptual contrast included. Pure stdlib, offline. Skip when pure text layout, translation or polishing, copywriting, or any task unrelated to color and frontend aesthetics. Trigger words — color palette, color scheme, palette generation, frontend aesthetics, UI color, design aesthetics, hex, contrast, WCAG, color blind, visual taste, aesthete-agent.
 ---
@@ -74,6 +74,7 @@ Principle: **defaults are the product** — these ship as engine output, don't h
 | Layout composition | `references/layout-composition.md` — 12-col base, span vocabulary (no consecutive repeats, 4+4+4 once max), asymmetry ratios 7:5/8:4/5:8, spacing tiers 96/64/40, dark-light act alternation, decoration dosage caps; `scaffold --recipe` emits five parameterized full-page layouts (EDIT-SPLIT / BLUEPRINT / SWISS-POSTER / EDITORIAL-MAG / DARK-FOUR-ACT; default AUTO routes by palette temperament) | Recipes are starts — replace content, then gate | layout-composition.md |
 | Motion grammar | `references/motion.md` - entry choreography (stagger 60-120ms, end state = no-motion, pixel-verified), hover feedback (translateY <= 4px + shadow, 150-220ms, scale/rotate banned), scroll-driven (inside @supports only, base state = full feature), dosage caps; audit checks motion_scale_hover / motion_lag | Static screenshots verify end states only; timing comes from rendered experiments | motion.md |
 | Platform 2026 / progressive enhancement | `references/platform-2026.md` — Baseline tiers: widely → default; newly/limited → `@supports` + fallback. anchor positioning still blocked by Firefox (2026-11), typed attr() by Safari, calc-size() unsupported in FF/Safari, Grid Lanes renamed from masonry, scroll-driven needs @supports, cross-document VT progressive; `lint_page` 平台闸 enforces | Static proxy; target-browser matrix is final | platform-2026.md |
+| Accessibility 2.2 hard gate | `references/a11y-2026.md` — WCAG 2.2 AA is the compliance baseline (WCAG 3 still draft; APCA advisory only). Static checks: img alt, :focus-visible, autocomplete/paste, OTP one-time-code, 24px targets, sticky-header scroll padding; render-level items (focus obscured, contrast measurement, drag alternative) are reported | Hard baseline = 2.2; APCA is advisory, never the sole compliance proof | a11y-2026.md |
 | Typography aesthetics | `references/typography-aesthetics.md` — font temperament spectrum, CJK x Latin pairing table (each pair rendered-verified), fake-bold ban (800/900 without @font-face = FAIL; degradation chain: subset Black > system VF > 700 cap), display-drama rules (ratio 1.414 sweet spot, giant-type trinity), and the --fonts asset pipeline spec | Health rules live in cjk-typography.md; this file decides what looks designed | cjk-typography.md |
 | Quantified rationale | `narrate --palette/--theme` turns the measured report gates into a bilingual numbers-only rationale (contrast pair, blind sims, slop scan, score, fingerprint) ready to forward | Every number traces to the report; templates add no adjectives | critique.md |
 | Taste reference (start here) | `docs/demo/showcase.html` — ten showcase-grade scenes (device mockups, evidence badges, real content density, designed compositions). **This is the design bar**: start from this level of craft or from `scene`, then design; new accepted designs are appended to the showcase | No fixture library: copying any gate sample produces generic pages; showcase is the taste reference | critique.md |
@@ -158,7 +159,7 @@ Gate chain:
 |---|---|---|
 | 1 palette | `score` | 5 dims + profile violations |
 | 2 build | any | — |
-| 3 HTML discipline | `lint_page` | drift/bans/font floor/dosage/a11y/perf/motion/platform |
+| 3 HTML discipline | `lint_page` | drift/bans/font floor/dosage/a11y/perf/motion/platform/a11y2.2 |
 | 4 render evidence | `render_probe.js` + `lint_page --render` | measured theme/dosage/contrast/font |
 | 5 candidates | `make_variants` | ≥2-candidate comparison sheet |
 | 6 five-lens screenshots | human + agent | eye order/density/composition |
