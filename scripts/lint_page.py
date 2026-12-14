@@ -419,6 +419,26 @@ def main():
         if has_starting and not rm_guard:
             findings.append(("P2", "动效: @starting-style 入场无 reduced-motion 退场"))
 
+    # ---- 0.41 Baseline 平台闸(现代特性分级:newly/limited 必须 @supports + 回退) ----
+    platform = []
+    if re.search(r"(?:^|[;{\s])(?:anchor-name|position-anchor)\s*:|\banchor\(", css_nc, re.I):
+        if not re.search(r"@supports[^{]*\banchor", css_nc, re.I):
+            platform.append(("P1", "平台: anchor positioning 未包 @supports(Firefox 2026-11 仍阻断)——必须回退到常规定位"))
+    if re.search(r"animation-timeline\s*:", css_nc, re.I):
+        if not re.search(r"@supports[^{]*animation-timeline", css_nc, re.I):
+            platform.append(("P1", "平台: scroll-driven animation-timeline 未包 @supports——基础态必须是完整功能"))
+    if re.search(r"calc-size\(", css_nc, re.I) and not re.search(r"@supports[^{]*calc-size", css_nc, re.I):
+        platform.append(("P2", "平台: calc-size() Firefox/Safari 不支持——关键尺寸动画改显式值或 grid 0fr→1fr"))
+    if re.search(r"attr\([^)]*\btype\(", css_nc, re.I) and not re.search(r"@supports[^{]*attr", css_nc, re.I):
+        platform.append(("P2", "平台: 类型化 attr() 被 Safari 2026-09 阻断——仅作增强并留回退"))
+    if re.search(r"grid-template-(?:rows|columns)\s*:[^;}]*\bmasonry\b", css_nc, re.I):
+        platform.append(("P2", "平台: 旧 masonry 值已更名 Grid Lanes——改 grid-lanes/fit-tolerance,旧值只作回退"))
+    if re.search(r"appearance\s*:\s*base-select", css_nc, re.I):
+        platform.append(("P2", "平台: base-select 仅 Safari 27+——必须保留原生 select 回退"))
+    findings.extend(platform)
+    if platform:
+        print(f"[INFO] 平台闸: 命中 {len(platform)} 条现代特性风险(Baseline 分级)")
+
     order = {"P0": 0, "P1": 1, "P2": 2, "P3": 3}
     for sev, msg in sorted(findings, key=lambda t: order[t[0]]):
         print(f"[{sev}] {msg}")
