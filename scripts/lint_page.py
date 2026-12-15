@@ -479,6 +479,28 @@ def main():
     if a11y:
         print(f"[INFO] 无障碍 2.2 闸: 命中 {len(a11y)} 条")
 
+    # ---- 0.44 排印 2026(clreq 断行/CJK 回退栈/正文负字距/字体度量) ----
+    type_find = []
+    if re.search(r"word-break\s*:\s*break-all", css_nc, re.I):
+        type_find.append(("P2", "排印: word-break:break-all 破坏 CJK 断行(clreq 6.1.1;改 normal/keep-all)"))
+    if re.search(r"<html[^>]*lang\s*=\s*[\"']?zh", html, re.I):
+        fams = [f for f in re.findall(r"font-family\s*:\s*([^;}]+)", css_nc, re.I) if "var(--" not in f]
+        if fams and not any(re.search(r"PingFang|Noto (?:Sans|Serif) (?:SC|TC|JP)|Microsoft YaHei|Source Han|Songti|Heiti|SimSun|system-ui", f, re.I) for f in fams):
+            type_find.append(("P2", "排印: zh 页 font-family 缺 CJK 回退族(PingFang/Noto SC/YaHei…)"))
+    for m in re.finditer(r"([^{}]+)\{([^{}]*)\}", css_nc):
+        sel, body = m.group(1), m.group(2)
+        if re.search(r"(?:^|[\s,>+~])(?:body|p|li|main|article)(?:$|[\s,.:#\[])", sel) \
+                and re.search(r"letter-spacing\s*:\s*-", body):
+            type_find.append(("P1", f"排印: 正文级负字距({sel.strip()[:24]})——CJK 负字距破坏字面,只许 display 级"))
+            break
+    for m in re.finditer(r"@font-face\s*\{([^}]*)\}", css_nc, re.I):
+        if not re.search(r"(?:size-adjust|ascent-override|descent-override)\s*:", m.group(1), re.I):
+            type_find.append(("P2", "排印: @font-face 缺 metric override(size-adjust/ascent-override)——CLS 风险"))
+            break
+    findings.extend(type_find)
+    if type_find:
+        print(f"[INFO] 排印 2026 闸: 命中 {len(type_find)} 条")
+
     order = {"P0": 0, "P1": 1, "P2": 2, "P3": 3}
     for sev, msg in sorted(findings, key=lambda t: order[t[0]]):
         print(f"[{sev}] {msg}")
