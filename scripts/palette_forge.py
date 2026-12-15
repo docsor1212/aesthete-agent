@@ -2040,6 +2040,28 @@ def cmd_tokens(args):
     sys.exit(rc)
 
 
+def cmd_tokencheck(args):
+    """0.43:DTCG 2025.10 令牌文件校验(结构/类型/别名/循环)。"""
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import token_sheet
+    except ImportError as e:
+        print(f"缺 token_sheet: {e}", file=sys.stderr)
+        sys.exit(2)
+    try:
+        obj = json.load(open(args.file, encoding="utf-8"))
+    except Exception as e:
+        print(f"读取失败: {e}", file=sys.stderr)
+        sys.exit(2)
+    probs = token_sheet.validate_dtcg(obj)
+    if probs:
+        print(f"[FAIL] DTCG 校验: {len(probs)} 条")
+        for p in probs[:12]:
+            print("  -", p)
+        sys.exit(1)
+    print(f"[OK] DTCG 2025.10 结构/类型/别名校验通过: {args.file}")
+
+
 def cmd_audit(args):
     """外部页面机械审计(0.9):漂移带最近板色/对比对带达标替换值/禁渐变/紫域大底/
     AI 默认签名;P0 存在或 P1≥1 = FAIL(0.24 AE-N2 同族改严:单条 P1 即红)。静态范围如实声明(外链 CSS 用 render probe 补)。"""
@@ -2584,6 +2606,10 @@ def main():
                    help="对比度旋钮(0.29):standard=WCAG 4.5+APCA Lc 60/90;high=7.0+Lc 75/95(AAA 向)")
     s.add_argument("--out", default=None, help="输出前缀(默认 tokens)")
     s.set_defaults(fn=cmd_tokens)
+
+    s = sub.add_parser("tokencheck")
+    s.add_argument("file", help="DTCG .dtcg.json 令牌文件")
+    s.set_defaults(fn=cmd_tokencheck)
 
     s = sub.add_parser("audit")
     s.add_argument("page", help="外部页面 HTML")

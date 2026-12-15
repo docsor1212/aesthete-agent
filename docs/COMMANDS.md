@@ -580,6 +580,20 @@ options:
   --json
 ```
 
+## palette_forge tokencheck
+
+> 校验 DTCG 2025.10 令牌文件(结构/类型/别名/循环)
+
+```
+usage: palette_forge.py tokencheck [-h] file
+
+positional arguments:
+  file        DTCG .dtcg.json 令牌文件
+
+options:
+  -h, --help  show this help message and exit
+```
+
 ## palette_forge tokens
 
 > 设计令牌表(CSS 变量+JSON,含动效令牌)
