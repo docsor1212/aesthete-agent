@@ -515,6 +515,21 @@ def main():
     if color_find:
         print(f"[INFO] 色彩 2026 闸: 命中 {len(color_find)} 条")
 
+    # ---- 0.46 布局 2026(视口单位/subgrid 回退/绝对定位预算) ----
+    layout_find = []
+    if re.search(r"\b100vh\b", css_nc, re.I) and not re.search(r"\b100(?:d|s)vh\b", css_nc, re.I):
+        layout_find.append(("P2", "布局: 100vh 未配 100dvh/100svh(移动端地址栏跳动)"))
+    if re.search(r"\b100vw\b", css_nc, re.I):
+        layout_find.append(("P2", "布局: 100vw 易致横向溢出(滚动条宽);用 100% 或 dvw"))
+    n_abs = len(re.findall(r"position\s*:\s*absolute", css_nc, re.I))
+    if n_abs > 12:
+        layout_find.append(("P2", f"布局: absolute 定位 {n_abs} 处 >12(堆叠式布局信号;优先 grid/flex)"))
+    if re.search(r"subgrid", css_nc, re.I) and not re.search(r"@supports[^{]*subgrid", css_nc, re.I):
+        layout_find.append(("P2", "布局: subgrid 未包 @supports——先给普通网格回退"))
+    findings.extend(layout_find)
+    if layout_find:
+        print(f"[INFO] 布局 2026 闸: 命中 {len(layout_find)} 条")
+
     order = {"P0": 0, "P1": 1, "P2": 2, "P3": 3}
     for sev, msg in sorted(findings, key=lambda t: order[t[0]]):
         print(f"[{sev}] {msg}")
