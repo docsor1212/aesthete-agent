@@ -501,6 +501,20 @@ def main():
     if type_find:
         print(f"[INFO] 排印 2026 闸: 命中 {len(type_find)} 条")
 
+    # ---- 0.45 色彩 2026(CSS Color 4/5 渐进与 color-scheme) ----
+    color_find = []
+    if (re.search(r"light-dark\(", css_nc, re.I) or re.search(r"prefers-color-scheme", css_nc, re.I)) \
+            and not re.search(r"(?:^|[;{])\s*color-scheme\s*:", css_nc, re.I):
+        color_find.append(("P2", "色彩: 使用 light-dark()/prefers-color-scheme 但缺 color-scheme 声明(原生控件不跟随)"))
+    if re.search(r"color\(\s*display-p3", css_nc, re.I) \
+            and not re.search(r"@supports[^{]*color\(\s*display-p3", css_nc, re.I):
+        color_find.append(("P2", "色彩: display-p3 未包 @supports——先给 sRGB 回退"))
+    if re.search(r"contrast-color\(", css_nc, re.I):
+        color_find.append(("P2", "色彩: contrast-color() 仍是 tbd 定义——只作渐进增强,对比度按 WCAG 2.2 实算"))
+    findings.extend(color_find)
+    if color_find:
+        print(f"[INFO] 色彩 2026 闸: 命中 {len(color_find)} 条")
+
     order = {"P0": 0, "P1": 1, "P2": 2, "P3": 3}
     for sev, msg in sorted(findings, key=lambda t: order[t[0]]):
         print(f"[{sev}] {msg}")
