@@ -530,6 +530,35 @@ def main():
     if layout_find:
         print(f"[INFO] 布局 2026 闸: 命中 {len(layout_find)} 条")
 
+    # ---- 0.47 性能 2026(字体/阻塞资源/图片 CLS/内容可见性) ----
+    perf_find = []
+    for m in re.finditer(r"@font-face\s*\{([^}]*)\}", css_nc, re.I):
+        if not re.search(r"font-display\s*:", m.group(1), re.I):
+            perf_find.append(("P2", "性能: @font-face 缺 font-display(默认 block ~3s;用 swap/optional)"))
+            break
+    if re.search(r"@import\s+(?:url\()?['\"]", css_nc, re.I):
+        perf_find.append(("P2", "性能: CSS @import 串行阻塞——合并或用 <link>"))
+    head = re.split(r"</head\s*>", html, maxsplit=1, flags=re.I)[0]
+    if len(re.findall(r"<link[^>]+rel\s*=\s*[\"']?stylesheet", head, re.I)) > 3:
+        perf_find.append(("P2", "性能: 头部外链样式 >3 个(阻塞渲染;合并或内联关键 CSS)"))
+    if re.search(r"<script\b(?![^>]*(?:defer|async|type\s*=\s*[\"']module))[^>]*src\s*=", head, re.I):
+        perf_find.append(("P2", "性能: 头部 <script src> 无 defer/async(阻塞解析)"))
+    imgs = re.findall(r"<img\b([^>]*)>", html, re.I)
+    if len(imgs) > 3:
+        no_lazy = [a for a in imgs if not re.search(r"loading\s*=", a, re.I)]
+        if no_lazy:
+            perf_find.append(("P2", f"性能: {len(no_lazy)} 张 <img> 未设 loading=lazy(首屏外延迟加载)"))
+    no_dim = [a for a in imgs
+              if not (re.search(r"\bwidth\s*=", a, re.I) and re.search(r"\bheight\s*=", a, re.I))]
+    if no_dim:
+        perf_find.append(("P2", f"性能: {len(no_dim)} 张 <img> 缺 width/height(CLS 风险)"))
+    if re.search(r"content-visibility\s*:\s*auto", css_nc, re.I) \
+            and not re.search(r"contain-intrinsic-size\s*:", css_nc, re.I):
+        perf_find.append(("P2", "性能: content-visibility:auto 缺 contain-intrinsic-size(滚动跳动)"))
+    findings.extend(perf_find)
+    if perf_find:
+        print(f"[INFO] 性能 2026 闸: 命中 {len(perf_find)} 条")
+
     order = {"P0": 0, "P1": 1, "P2": 2, "P3": 3}
     for sev, msg in sorted(findings, key=lambda t: order[t[0]]):
         print(f"[{sev}] {msg}")
