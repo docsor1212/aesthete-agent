@@ -559,6 +559,27 @@ def main():
     if perf_find:
         print(f"[INFO] 性能 2026 闸: 命中 {len(perf_find)} 条")
 
+    # ---- 0.49 i18n/CJK 2026(半角标点/RTL 逻辑属性/lang-dir) ----
+    i18n = []
+    lang_m = re.search(r"<html[^>]*\blang\s*=\s*[\"']([^\"']+)", html, re.I)
+    lang = lang_m.group(1).lower() if lang_m else ""
+    dir_m = re.search(r"<html[^>]*\bdir\s*=\s*[\"']([^\"']+)", html, re.I)
+    direction = dir_m.group(1).lower() if dir_m else ""
+    if lang.split("-")[0] in ("ar", "he", "fa", "ur") and direction != "rtl":
+        i18n.append(("P2", "i18n: RTL 语言缺 dir=rtl(阿拉伯/希伯来/波斯/乌尔都)"))
+    if direction == "rtl":
+        if re.search(r"(?:margin|padding)-(?:left|right)\s*:", css_nc, re.I) \
+                or re.search(r"text-align\s*:\s*(?:left|right)", css_nc, re.I):
+            i18n.append(("P2", "i18n: dir=rtl 页面用了物理方向属性(margin-left/right、text-align:left/right)——改 logical(start/end)"))
+    text = re.sub(r"<(script|style|pre|code)[^>]*>.*?</\1>", " ", html, flags=re.S | re.I)
+    text = re.sub(r"<[^>]+>", " ", text)
+    bad = re.findall(r"[\u4e00-\u9fff][,;:?!()]|[,;:?!()][\u4e00-\u9fff]", text)
+    if bad:
+        i18n.append(("P2", f"i18n: 中文文本含半角标点 {len(bad)} 处(用全角;混排交给 text-autospace)"))
+    findings.extend(i18n)
+    if i18n:
+        print(f"[INFO] i18n 2026 闸: 命中 {len(i18n)} 条")
+
     order = {"P0": 0, "P1": 1, "P2": 2, "P3": 3}
     for sev, msg in sorted(findings, key=lambda t: order[t[0]]):
         print(f"[{sev}] {msg}")
