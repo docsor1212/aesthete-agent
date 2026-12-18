@@ -18,6 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
 PF = os.path.join(HERE, "palette_forge.py")
 LP = os.path.join(HERE, "lint_page.py")
+OS = os.path.join(HERE, "aesthetic_os.py")
 PROTO = "2025-11-25"
 
 
@@ -119,12 +120,23 @@ def tool_platform_tiers(args):
     return True, json.dumps(TIERS, ensure_ascii=False, indent=1)
 
 
+def tool_aesthetic_verdict(args):
+    path = args.get("path", "")
+    if not os.path.exists(path):
+        return False, "file not found: %s" % path
+    cmd = [sys.executable, OS, path, "--json"]
+    if args.get("palette"):
+        cmd += ["--palette", args["palette"]]
+    return _run(cmd)
+
+
 TOOL_FN = {
     "audit_page": tool_audit_page,
     "lint_html": tool_lint_html,
     "tokens": tool_tokens,
     "tokencheck": tool_tokencheck,
     "platform_tiers": tool_platform_tiers,
+    "aesthetic_verdict": tool_aesthetic_verdict,
 }
 
 TOOLS = [
@@ -152,6 +164,11 @@ TOOLS = [
     {"name": "platform_tiers",
      "description": "Return the 2026 Baseline tiers used by the platform gate.",
      "inputSchema": {"type": "object", "properties": {}}},
+    {"name": "aesthetic_verdict",
+     "description": "One-shot verdict (Aesthetic OS): full gate chain -> weighted 0-100 score, dimension breakdown, PASS/WARN/FAIL and a fix plan.",
+     "inputSchema": {"type": "object", "properties": {
+         "path": {"type": "string"}, "palette": {"type": "string"}},
+         "required": ["path"]}},
 ]
 
 RUBRIC = """Aesthete golden defaults (defaults are the product):

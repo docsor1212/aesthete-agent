@@ -72,7 +72,8 @@ class TestMCPServer(unittest.TestCase):
     def test_tools_list(self):
         r = self.m.call("tools/list")
         names = [t["name"] for t in r["result"]["tools"]]
-        for n in ("audit_page", "lint_html", "tokens", "tokencheck", "platform_tiers"):
+        for n in ("audit_page", "lint_html", "tokens", "tokencheck", "platform_tiers",
+                  "aesthetic_verdict"):
             self.assertIn(n, names)
 
     def test_audit_page(self):
@@ -110,6 +111,15 @@ class TestMCPServer(unittest.TestCase):
         self.assertIn("aesthetic://rubric", uris)
         r = self.m.call("resources/read", {"uri": "aesthetic://platform-2026"})
         self.assertIn("anchor", r["result"]["contents"][0]["text"])
+
+    def test_aesthetic_verdict_tool(self):
+        p = os.path.join(TMP, "bad_os.html")
+        open(p, "w", encoding="utf-8").write(
+            '<!doctype html><html><head><style>body{background:linear-gradient(#fff,#000);color:#111}'
+            'p{font-size:13px}</style></head><body><main><h1>t</h1><p>x</p></main></body></html>')
+        r = self.m.call("tools/call", {"name": "aesthetic_verdict", "arguments": {"path": p}})
+        self.assertTrue(r["result"]["isError"])
+        self.assertIn("FAIL", r["result"]["content"][0]["text"])
 
     def test_unknown_method(self):
         r = self.m.call("no/such")
