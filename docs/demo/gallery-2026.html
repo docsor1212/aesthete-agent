@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="aesthete-palette" content="F4F3EA,E8E7DB,171B13,50544C,7E827A,8D4900,0A0F06,E9E8E0">
+<title>青苔设计事务所 — 设计事务所</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html{color-scheme:light;scroll-behavior:smooth}
+body{background:#F4F3EA;color:#50544C;--measure:34em;font:400 17px/1.75 "PingFang SC","Noto Sans CJK SC","Noto Sans SC","Microsoft YaHei","Source Han Sans SC","Segoe UI",sans-serif;
+  font-synthesis:none;text-autospace:normal;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(24px,6vw,96px)}
+.skip{position:absolute;left:-999px;top:10px;background:#F4F3EA;color:#171B13;padding:10px 16px;z-index:9}
+.skip:focus{left:16px}
+:focus-visible{outline:2px solid #8D4900;outline-offset:3px}
+header{border-bottom:1px solid color-mix(in oklab,#171B13 14%,transparent);padding:22px 0}
+.hbar{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap}
+.brand{font:600 19px/1 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;letter-spacing:.02em;color:#171B13;text-decoration:none}
+.brand small{display:block;margin-top:6px;font:400 12px/1 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;letter-spacing:.14em;color:#7E827A}
+.nav{display:flex;gap:26px;font:400 13px/1 "PingFang SC","Noto Sans CJK SC","Noto Sans SC","Microsoft YaHei","Source Han Sans SC","Segoe UI",sans-serif;letter-spacing:.04em;color:#50544C}
+.nav a{text-decoration:none;border-bottom:1px solid transparent;padding-bottom:3px;transition:border-color 150ms ease}
+.nav a:hover{border-bottom-color:#8D4900}
+.kicker{font:500 12px/1 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;letter-spacing:.18em;text-transform:uppercase;color:#8D4900}
+.section{border-top:1px solid color-mix(in oklab,#171B13 14%,transparent);padding:clamp(56px,8vw,96px) 0}
+.shead{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(16px,2vw,24px);margin-bottom:36px}
+.shead h2{grid-column:1/span 4;font:600 clamp(28px,3.4vw,40px)/1.2 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#171B13;letter-spacing:.01em}
+.shead p{grid-column:6/span 5;font-size:14px;line-height:1.7;color:#50544C;max-inline-size:34em}
+.inverse{background:#0A0F06;color:#E9E8E0;padding:clamp(72px,10vw,128px) 0}
+.inverse .k{font:500 12px/1 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;letter-spacing:.18em;color:color-mix(in oklab,#E9E8E0 55%,transparent);text-transform:uppercase}
+.inverse .stmt{font:600 clamp(32px,4.4vw,52px)/1.3 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#E9E8E0;max-inline-size:20em;margin-top:18px}
+footer{border-top:1px solid color-mix(in oklab,#171B13 14%,transparent);padding:30px 0;font-size:12px;line-height:1.7;color:#7E827A}
+.foot{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.foot .a{grid-column:1/span 5}.foot .b{grid-column:7/span 3}.foot .c{grid-column:10/span 3;text-align:right}
+@media (max-width:900px){
+  .shead h2,.shead p{grid-column:1/-1}
+  .foot .a,.foot .b,.foot .c{grid-column:1/-1;text-align:left}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+.hero{padding:clamp(56px,9vw,112px) 0 clamp(40px,6vw,64px)}
+.manifesto{font:600 clamp(48px,8.4vw,112px)/1.03 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#171B13;letter-spacing:.01em;max-inline-size:11em;margin-top:22px}
+.hero-meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:36px;font:400 12px/1 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;letter-spacing:.1em;color:#7E827A}
+.projects{border-bottom:1px solid color-mix(in oklab,#171B13 14%,transparent)}
+.project{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(12px,1.6vw,24px);
+  padding:30px 0;border-top:1px solid color-mix(in oklab,#171B13 14%,transparent);align-items:end}
+.project .idx{font:400 12px/1.4 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;color:#7E827A}
+.project .title{font:600 clamp(26px,3vw,38px)/1.2 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#171B13;letter-spacing:.01em}
+.project .meta{font:400 12px/1.5 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;color:#7E827A;letter-spacing:.04em}
+.project .meta b{display:block;font:500 13px/1.5 "PingFang SC","Noto Sans CJK SC","Noto Sans SC","Microsoft YaHei","Source Han Sans SC","Segoe UI",sans-serif;color:#50544C;letter-spacing:0;margin-top:6px}
+.project .year{display:block;font:500 16px/1 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#171B13;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.project.a .idx{grid-column:1/span 1}.project.a .title{grid-column:2/span 6}.project.a .meta{grid-column:9/span 4}
+.project.b .title{grid-column:1/span 6}.project.b .idx{grid-column:7/span 1;text-align:center}.project.b .meta{grid-column:8/span 5}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid color-mix(in oklab,#E9E8E0 22%,transparent);margin-top:52px}
+.fact{padding:22px 24px 0;border-right:1px solid color-mix(in oklab,#E9E8E0 18%,transparent)}
+.fact:last-child{border-right:0}
+.fact b{display:block;font:600 clamp(30px,3.6vw,44px)/1.1 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#E9E8E0;font-variant-numeric:tabular-nums}
+.fact span{display:block;margin-top:8px;font:400 12px/1.5 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;letter-spacing:.08em;color:color-mix(in oklab,#E9E8E0 60%,transparent)}
+.caps{padding:clamp(56px,8vw,96px) 0}
+.cap-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid color-mix(in oklab,#171B13 14%,transparent)}
+.cap{padding:24px 24px 0;border-right:1px solid color-mix(in oklab,#171B13 12%,transparent)}
+.cap:last-child{border-right:0}
+.cap h3{font:600 24px/1.3 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#171B13;margin-bottom:10px}
+.cap p{font-size:13.5px;line-height:1.7;color:#50544C;max-inline-size:26em}
+.talk{padding:clamp(64px,9vw,112px) 0;border-top:1px solid color-mix(in oklab,#171B13 14%,transparent)}
+.talk h2{font:600 clamp(34px,5vw,64px)/1.15 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#171B13;max-inline-size:12em}
+.talk p{margin-top:16px;font-size:14px;color:#50544C;max-inline-size:32em}
+.talk a{display:inline-block;margin-top:26px;font:500 13px/1 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;letter-spacing:.08em;color:#171B13;border-bottom:1px solid #8D4900;padding-bottom:5px;text-decoration:none}
+@media (max-width:900px){
+  .project.a .idx,.project.a .title,.project.a .meta,
+  .project.b .idx,.project.b .title,.project.b .meta{grid-column:1/-1}
+  .project.b .idx{text-align:left}
+  .facts,.cap-grid{grid-template-columns:1fr}
+  .fact,.cap{border-right:0;border-bottom:1px solid color-mix(in oklab,#E9E8E0 18%,transparent);padding:20px 0}
+  .cap{border-bottom-color:color-mix(in oklab,#171B13 12%,transparent)}
+}
+</style></head>
+<body data-direction="gallery">
+<a class="skip" href="#main">跳到主内容</a>
+<header><div class="wrap hbar">
+  <a class="brand" href="#main">青苔设计事务所<small>MOSSTYPE — 品牌 · 编辑 · 数字</small></a>
+  <nav class="nav" aria-label="主导航"><a href="#work">项目</a><a href="#caps">能力</a><a href="#talk">联系</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap">
+  <p class="kicker">MOSSTYPE — EST. 2016 / HANGZHOU</p>
+  <h1 class="manifesto">设计是材料的<br>第二层。</h1>
+  <div class="hero-meta"><span>品牌识别</span><span>编辑设计</span><span>数字产品</span><span>12 人 / 8 年</span></div>
+</div></section>
+
+<section class="section" id="work"><div class="wrap">
+  <div class="shead"><h2>项目索引</h2><p>2016—2026，按年份倒序。每个项目写清交付物与时间，不写形容词。</p></div>
+  <div class="projects"><div class="project a"><span class="idx">01</span><h3 class="title">山止川行</h3><div class="meta"><span class="year">2026</span>品牌识别 / 包装 / 网站<b>为一家木作工坊重写命名、字标与包装；三个月交付。</b></div></div>
+<div class="project b"><span class="idx">02</span><h3 class="title">空白书店</h3><div class="meta"><span class="year">2025</span>空间导视 / 编辑物<b>1,200㎡ 书店的导视系统与季度选书刊；零多余背板。</b></div></div>
+<div class="project a"><span class="idx">03</span><h3 class="title">慢岛茶事</h3><div class="meta"><span class="year">2024</span>包装 / 电商<b>三种茶做成一套可叠放的纸盒；单盒成本降 18%。</b></div></div>
+<div class="project b"><span class="idx">04</span><h3 class="title">西岸美术馆</h3><div class="meta"><span class="year">2023</span>年度报告 / 展览视觉<b>240 页年度报告，两种纸；印量 3,000 册。</b></div></div>
+<div class="project a"><span class="idx">05</span><h3 class="title">纸间</h3><div class="meta"><span class="year">2022</span>杂志改版<b>双月刊的网格、字阶与封面系统；连续出版 12 期。</b></div></div>
+<div class="project b"><span class="idx">06</span><h3 class="title">木言</h3><div class="meta"><span class="year">2021</span>家具目录<b>用一张跨页讲清一把椅子的 12 道工序。</b></div></div></div>
+</div></section>
+
+<section class="inverse"><div class="wrap">
+  <p class="k">Selected / 2025 — 空白书店</p>
+  <p class="stmt">「导视不是加一块牌子，而是让书自己说话。」</p>
+  <div class="facts">
+    <div class="fact"><b>1,200㎡</b><span>空间导视</span></div>
+    <div class="fact"><b>3 个月</b><span>调研到落地</span></div>
+    <div class="fact"><b>0 块</b><span>多余背板</span></div>
+  </div>
+</div></section>
+
+<section class="caps" id="caps"><div class="wrap">
+  <h2 style="font:600 clamp(28px,3.4vw,40px)/1.2 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#171B13;margin-bottom:28px">能力</h2>
+  <div class="cap-grid">
+    <div class="cap"><h3>品牌识别</h3><p>命名、字标、色彩与版式系统；交付可落地的规范，不是概念板。</p></div>
+    <div class="cap"><h3>编辑设计</h3><p>年报、刊物、展览图录；从网格、字阶到纸张与装订。</p></div>
+    <div class="cap"><h3>数字产品</h3><p>网站与产品界面；设计令牌、组件库与验收闸一起交付。</p></div>
+  </div>
+</div></section>
+
+<section class="talk" id="talk"><div class="wrap">
+  <h2>有项目要谈？<br>写清用途与时间。</h2>
+  <p>我们在杭州，接受长期合作与单项目委托；2027 春季档期开放中。</p>
+  <a href="mailto:studio@mosstype.example">studio@mosstype.example</a>
+</div></section>
+</main>
+<footer><div class="wrap foot">
+  <div class="a">青苔设计事务所 · MOSSTYPE<br>杭州 · 东信和创园 12 幢</div>
+  <div class="b">周一至周五 10:00–18:00<br>+86 571 0000 0000</div>
+  <div class="c">© 2026 青苔设计事务所<br>字体：思源宋体 / 思源黑体</div>
+</div></footer>
+</body></html>

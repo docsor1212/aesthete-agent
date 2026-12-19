@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="aesthete-palette" content="F5F1F1,EAE5E5,17191F,505259,7E8086,78553C,0B0D13,EAE7E7">
+<title>Aesthete — 把配色做成可验收的工艺</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html{color-scheme:light;scroll-behavior:smooth}
+body{background:#F5F1F1;color:#505259;--measure:34em;font:400 17px/1.75 "PingFang SC","Noto Sans CJK SC","Noto Sans SC","Microsoft YaHei","Source Han Sans SC","Segoe UI",sans-serif;
+  font-synthesis:none;text-autospace:normal;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(24px,6vw,96px)}
+.skip{position:absolute;left:-999px;top:10px;background:#F5F1F1;color:#17191F;padding:10px 16px;z-index:9}
+.skip:focus{left:16px}
+:focus-visible{outline:2px solid #78553C;outline-offset:3px}
+header{border-bottom:1px solid color-mix(in oklab,#17191F 14%,transparent);padding:22px 0}
+.hbar{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap}
+.brand{font:600 19px/1 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;letter-spacing:.02em;color:#17191F;text-decoration:none}
+.brand small{display:block;margin-top:6px;font:400 12px/1 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;letter-spacing:.14em;color:#7E8086}
+.nav{display:flex;gap:26px;font:400 13px/1 "PingFang SC","Noto Sans CJK SC","Noto Sans SC","Microsoft YaHei","Source Han Sans SC","Segoe UI",sans-serif;letter-spacing:.04em;color:#505259}
+.nav a{text-decoration:none;border-bottom:1px solid transparent;padding-bottom:3px;transition:border-color 150ms ease}
+.nav a:hover{border-bottom-color:#78553C}
+.kicker{font:500 12px/1 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;letter-spacing:.18em;text-transform:uppercase;color:#78553C}
+.section{border-top:1px solid color-mix(in oklab,#17191F 14%,transparent);padding:clamp(56px,8vw,96px) 0}
+.shead{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(16px,2vw,24px);margin-bottom:36px}
+.shead h2{grid-column:1/span 4;font:600 clamp(28px,3.4vw,40px)/1.2 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#17191F;letter-spacing:.01em}
+.shead p{grid-column:6/span 5;font-size:14px;line-height:1.7;color:#505259;max-inline-size:34em}
+.inverse{background:#0B0D13;color:#EAE7E7;padding:clamp(72px,10vw,128px) 0}
+.inverse .k{font:500 12px/1 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;letter-spacing:.18em;color:color-mix(in oklab,#EAE7E7 55%,transparent);text-transform:uppercase}
+.inverse .stmt{font:600 clamp(32px,4.4vw,52px)/1.3 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#EAE7E7;max-inline-size:20em;margin-top:18px}
+footer{border-top:1px solid color-mix(in oklab,#17191F 14%,transparent);padding:30px 0;font-size:12px;line-height:1.7;color:#7E8086}
+.foot{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.foot .a{grid-column:1/span 5}.foot .b{grid-column:7/span 3}.foot .c{grid-column:10/span 3;text-align:right}
+@media (max-width:900px){
+  .shead h2,.shead p{grid-column:1/-1}
+  .foot .a,.foot .b,.foot .c{grid-column:1/-1;text-align:left}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+.hero{padding:clamp(56px,9vw,112px) 0 clamp(40px,6vw,64px)}
+.hero-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(20px,3vw,40px);align-items:end}
+.hero-copy{grid-column:1/span 7}
+.hero-ledger{grid-column:9/span 4}
+h1{font:600 clamp(40px,5.4vw,68px)/1.08 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#17191F;letter-spacing:.01em;margin:20px 0 22px;max-inline-size:10em;text-wrap:balance}
+.deck{font-size:17px;line-height:1.75;color:#505259;max-inline-size:30em}
+.links{display:flex;gap:24px;margin-top:28px;font:500 13px/1 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;letter-spacing:.06em}
+.links a{text-decoration:none;border-bottom:1px solid #78553C;padding-bottom:5px;color:#17191F}
+.ledger{border:1px solid color-mix(in oklab,#17191F 16%,transparent);background:#EAE5E5;padding:24px;border-radius:2px}
+.ledger .lab{font:500 12px/1 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;letter-spacing:.14em;color:#7E8086;text-transform:uppercase}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0 22px}
+.metric b{display:block;font:600 34px/1 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#17191F;font-variant-numeric:tabular-nums}
+.metric span{display:block;margin-top:6px;font:400 12px/1.4 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;color:#7E8086}
+.gates{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:12px;color:#505259}
+.gates b{font:500 12px/1.5 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;color:#7E8086}
+.features{border-top:1px solid color-mix(in oklab,#17191F 14%,transparent)}
+.feature{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(12px,1.6vw,24px);
+  padding:22px 0;border-bottom:1px solid color-mix(in oklab,#17191F 12%,transparent);align-items:baseline}
+.feature .no{grid-column:1/span 1;font:400 12px/1.4 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;color:#7E8086}
+.feature h3{grid-column:2/span 4;font:600 20px/1.3 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#17191F}
+.feature p{grid-column:6/span 5;font-size:13.5px;line-height:1.7;color:#505259}
+.feature .state{grid-column:11/span 2;text-align:right;font:400 12px/1.4 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;color:#7E8086}
+.spec{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(16px,2vw,24px);padding:0}
+.spec h2{grid-column:1/span 3;font:600 28px/1.2 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#17191F}
+.spec table{grid-column:5/span 8;width:100%;border-collapse:collapse}
+.spec th{font:500 12px/1 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;letter-spacing:.1em;color:#7E8086;text-align:left;padding:10px 0;border-bottom:1px solid color-mix(in oklab,#17191F 22%,transparent)}
+.spec td{font-size:14px;line-height:1.6;color:#505259;padding:12px 0;border-bottom:1px solid color-mix(in oklab,#17191F 10%,transparent);font-variant-numeric:tabular-nums}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid color-mix(in oklab,#EAE7E7 22%,transparent);margin-top:48px}
+.principle{padding:22px 24px 0;border-right:1px solid color-mix(in oklab,#EAE7E7 18%,transparent)}
+.principle:last-child{border-right:0}
+.principle h3{font:600 22px/1.3 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#EAE7E7;margin-bottom:10px}
+.principle p{font-size:13px;line-height:1.7;color:color-mix(in oklab,#EAE7E7 70%,transparent)}
+.pricing{border-top:1px solid color-mix(in oklab,#17191F 14%,transparent)}
+.price{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;padding:20px 0;border-bottom:1px solid color-mix(in oklab,#17191F 12%,transparent);align-items:baseline}
+.price h3{grid-column:1/span 3;font:600 20px/1.3 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#17191F}
+.price p{grid-column:4/span 5;font-size:13px;color:#505259}
+.price b{grid-column:9/span 2;text-align:right;font:600 20px/1.3 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#17191F;font-variant-numeric:tabular-nums}
+.price a{grid-column:11/span 2;text-align:right;font:500 12px/1 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;letter-spacing:.06em;color:#78553C;text-decoration:none;border-bottom:1px solid #78553C;padding-bottom:4px;justify-self:end}
+@media (max-width:900px){
+  .hero-copy,.hero-ledger,.spec h2,.spec table{grid-column:1/-1}
+  .feature .no{grid-column:1/span 1}.feature h3{grid-column:2/span 11}.feature p{grid-column:2/span 9}.feature .state{grid-column:2/span 11;text-align:left;margin-top:4px}
+  .principles{grid-template-columns:1fr}
+  .principle{border-right:0;border-bottom:1px solid color-mix(in oklab,#EAE7E7 18%,transparent);padding:20px 0}
+  .price h3,.price p,.price b,.price a{grid-column:1/-1;text-align:left;justify-self:start}
+}
+</style></head>
+<body data-direction="product">
+<a class="skip" href="#main">跳到主内容</a>
+<header><div class="wrap hbar">
+  <a class="brand" href="#main">Aesthete<small>美学引擎 — v0.52 / 纯 stdlib</small></a>
+  <nav class="nav" aria-label="主导航"><a href="#features">能力</a><a href="#spec">规格</a><a href="#pricing">价格</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+  <div class="hero-copy">
+    <p class="kicker">Frontend aesthetics, proof-tested</p>
+    <h1>把配色做成<br>可验收的工艺。</h1>
+    <p class="deck">119 板实证库、四道机械闸、Paper &amp; Ink 方向；默认设置就是最佳状态，不靠反复调参。</p>
+    <div class="links"><a href="#features">看能力</a><a href="#pricing">装为 skill</a></div>
+  </div>
+  <aside class="hero-ledger">
+    <p class="lab">Engine ledger / 2026</p>
+    <div class="metrics">
+      <div class="metric"><b>119</b><span>实证色板</span></div>
+      <div class="metric"><b>41</b><span>命令</span></div>
+      <div class="metric"><b>0</b><span>联网依赖</span></div>
+    </div>
+    <div class="gates"><b>对比度</b><span>WCAG 2.2 / APCA 副标</span><b>色盲</b><span>三型模拟</span><b>版式</b><span>字号/行长/动效</span></div>
+  </aside>
+</div></section>
+
+<section class="section" id="features"><div class="wrap">
+  <div class="shead"><h2>四个机制</h2><p>不是提示词模板，是可复算的闸门与可交付的令牌。</p></div>
+  <div class="features">
+    <div class="feature"><span class="no">01</span><h3>机械闸</h3><p>对比度、色盲、slop、字号、渐变、动效一次跑完；退出码就是裁决。</p><span class="state">PASS/FAIL</span></div>
+    <div class="feature"><span class="no">02</span><h3>令牌</h3><p>CSS + JSON + DTCG 2025.10；纸/墨/强调按面积派生，组件层禁裸值。</p><span class="state">DTCG</span></div>
+    <div class="feature"><span class="no">03</span><h3>方向</h3><p>Editorial / Gallery / Product 三套默认版式；defaults are the product。</p><span class="state">3 modes</span></div>
+    <div class="feature"><span class="no">04</span><h3>审计</h3><p>Aesthetic OS 一条命令给 0–100 分、维度拆解与修复计划；可接 MCP。</p><span class="state">JSON</span></div>
+  </div>
+</div></section>
+
+<section class="section" id="spec"><div class="wrap spec">
+  <h2>规格</h2>
+  <table>
+    <thead><tr><th>项目</th><th>值</th></tr></thead>
+    <tbody>
+      <tr><td>运行环境</td><td>Python 3.10+ / 纯标准库</td></tr>
+      <tr><td>输出</td><td>HTML · CSS · JSON · DTCG 2025.10</td></tr>
+      <tr><td>联网</td><td>不需要；全部本地</td></tr>
+      <tr><td>审计</td><td>lint_page + aesthetic_os + MCP</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section class="inverse"><div class="wrap">
+  <p class="k">Principle / 01</p>
+  <p class="stmt">「默认不是起点，是产品。调内容，不调色板。」</p>
+  <div class="principles">
+    <div class="principle"><h3>少色</h3><p>纸 90%、墨、强调 ≤5%。大色块只许深或降饱和。</p></div>
+    <div class="principle"><h3>少盒子</h3><p>hairline 分组，不用圆角阴影卡片；层级靠字号与留白。</p></div>
+    <div class="principle"><h3>可验收</h3><p>每个决定都能被复算；没有证据就不下结论。</p></div>
+  </div>
+</div></section>
+
+<section class="section" id="pricing"><div class="wrap">
+  <div class="shead"><h2>价格</h2><p>按团队规模；源码可审计，无遥测。</p></div>
+  <div class="pricing">
+    <div class="price"><h3>个人</h3><p>全部命令与三套方向；本地运行。</p><b>¥0</b><a href="mailto:hi@aesthete.example">开始</a></div>
+    <div class="price"><h3>团队</h3><p>团队规范、共享令牌与评审流程。</p><b>¥49/月</b><a href="mailto:hi@aesthete.example">联系</a></div>
+    <div class="price"><h3>企业</h3><p>私有部署、定制闸门与培训。</p><b>联系</b><a href="mailto:hi@aesthete.example">洽谈</a></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap foot">
+  <div class="a">Aesthete · 美学引擎<br>杭州 · 东信和创园</div>
+  <div class="b">文档 / 变更 / 状态<br>hi@aesthete.example</div>
+  <div class="c">© 2026 Aesthete<br>字体：思源宋体 / 思源黑体</div>
+</div></footer>
+</body></html>
