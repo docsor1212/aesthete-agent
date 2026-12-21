@@ -60,7 +60,7 @@ CSS = Template(r"""
 *{box-sizing:border-box;margin:0}
 html{color-scheme:light;scroll-behavior:smooth}
 body{background:#$paper;color:#$ink2;--measure:34em;font:400 17px/1.75 $sans;
-  font-synthesis:none;text-autospace:normal;-webkit-font-smoothing:antialiased}
+  font-synthesis:none;text-autospace:normal;font-kerning:normal;font-optical-sizing:auto;font-variant-numeric:oldstyle-nums proportional-nums;text-wrap:pretty;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(24px,6vw,96px)}
 .skip{position:absolute;left:-999px;top:10px;background:#$paper;color:#$ink;padding:10px 16px;z-index:9}
@@ -80,7 +80,7 @@ header{border-bottom:1px solid color-mix(in oklab,#$ink 14%,transparent);padding
 .kicker{font:500 12px/1 $mono;letter-spacing:.18em;text-transform:uppercase;color:#$accent}
 h1{font:600 clamp(40px,5.6vw,72px)/1.1 $serif;letter-spacing:.01em;color:#$ink;
   margin:20px 0 24px;max-inline-size:10em;text-wrap:balance}
-.deck{font-size:17px;line-height:1.75;max-inline-size:30em;color:#$ink2}
+.deck{font-size:17px;line-height:1.75;max-inline-size:30em;color:#$ink2;text-wrap:pretty}
 .hero-link{display:inline-block;margin-top:30px;font:500 13px/1 $mono;letter-spacing:.08em;
   color:#$ink;border-bottom:1px solid #$accent;padding-bottom:5px;text-decoration:none}
 .ledger{border:1px solid color-mix(in oklab,#$ink 16%,transparent);background:#$paper2;padding:24px;border-radius:2px}
@@ -100,7 +100,7 @@ h1{font:600 clamp(40px,5.6vw,72px)/1.1 $serif;letter-spacing:.01em;color:#$ink;
 .work h3{font:500 19px/1.3 $serif;color:#$ink}
 .work p{grid-column:6/span 4;font-size:13px;line-height:1.6;color:#$ink2}
 .work .price{grid-column:10/span 3;text-align:right;font:500 15px/1.4 $serif;color:#$ink;
-  font-variant-numeric:tabular-nums}
+  font-variant-numeric:tabular-nums lining-nums}
 .work a:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .dark{background:#$dark;color:#$on_dark;border-top:0}
 .dark .shead h2{color:#$on_dark}
@@ -135,6 +135,8 @@ footer{border-top:1px solid color-mix(in oklab,#$ink 14%,transparent);padding:30
   .step{border-right:0;border-bottom:1px solid color-mix(in oklab,#$on_dark 18%,transparent);padding:24px 0}
   .foot .a,.foot .b,.foot .c{grid-column:1/-1;text-align:left}
 }
+@supports (hanging-punctuation:first){h1,h2{hanging-punctuation:first last}}
+@supports (text-spacing-trim:space-all){body{text-spacing-trim:space-all}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 """)
 
