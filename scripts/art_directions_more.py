@@ -23,14 +23,14 @@ from art_direction import paper_ink  # noqa: E402
 COMMON = Template(r"""
 *{box-sizing:border-box;margin:0}
 html{color-scheme:light;scroll-behavior:smooth}
-body{background:#$paper;color:#$ink2;--measure:34em;font:400 17px/1.75 $sans;
+body{background:#$paper;color:#$ink2;--measure:34em;--line-strong:var(--line-strong);--line:var(--line);--line-soft:var(--line-soft);--line-faint:var(--line-faint);--line-dark:var(--line-dark);--line-dark-soft:var(--line-dark-soft);font:400 17px/1.75 $sans;
   font-synthesis:none;text-autospace:normal;font-kerning:normal;font-optical-sizing:auto;font-variant-numeric:oldstyle-nums proportional-nums;text-wrap:pretty;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(24px,6vw,96px)}
 .skip{position:absolute;left:-999px;top:10px;background:#$paper;color:#$ink;padding:10px 16px;z-index:9}
 .skip:focus{left:16px}
 :focus-visible{outline:2px solid #$accent;outline-offset:3px}
-header{border-bottom:1px solid color-mix(in oklab,#$ink 14%,transparent);padding:22px 0}
+header{border-bottom:1px solid var(--line);padding:22px 0}
 .hbar{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap}
 .brand{font:600 19px/1 $serif;letter-spacing:.02em;color:#$ink;text-decoration:none}
 .brand small{display:block;margin-top:6px;font:400 12px/1 $mono;letter-spacing:.14em;color:#$ink3}
@@ -38,14 +38,14 @@ header{border-bottom:1px solid color-mix(in oklab,#$ink 14%,transparent);padding
 .nav a{text-decoration:none;border-bottom:1px solid transparent;padding-bottom:3px;transition:border-color 150ms ease}
 .nav a:hover{border-bottom-color:#$accent}
 .kicker{font:500 12px/1 $mono;letter-spacing:.18em;text-transform:uppercase;color:#$accent}
-.section{border-top:1px solid color-mix(in oklab,#$ink 14%,transparent);padding:clamp(56px,8vw,96px) 0}
+.section{border-top:1px solid var(--line);padding:clamp(56px,8vw,96px) 0}
 .shead{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(16px,2vw,24px);margin-bottom:36px}
 .shead h2{grid-column:1/span 4;font:600 clamp(28px,3.4vw,40px)/1.2 $serif;color:#$ink;letter-spacing:.01em}
 .shead p{grid-column:6/span 5;font-size:14px;line-height:1.7;color:#$ink2;max-inline-size:34em}
 .inverse{background:#$dark;color:#$on_dark;padding:clamp(72px,10vw,128px) 0}
 .inverse .k{font:500 12px/1 $mono;letter-spacing:.18em;color:color-mix(in oklab,#$on_dark 55%,transparent);text-transform:uppercase}
 .inverse .stmt{font:600 clamp(32px,4.4vw,52px)/1.3 $serif;color:#$on_dark;max-inline-size:20em;margin-top:18px;text-wrap:balance}
-footer{border-top:1px solid color-mix(in oklab,#$ink 14%,transparent);padding:30px 0;font-size:12px;line-height:1.7;color:#$ink3}
+footer{border-top:1px solid var(--line);padding:30px 0;font-size:12px;line-height:1.7;color:#$ink3}
 .foot{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
 .foot .a{grid-column:1/span 5}.foot .b{grid-column:7/span 3}.foot .c{grid-column:10/span 3;text-align:right}
 @media (max-width:900px){
@@ -54,6 +54,9 @@ footer{border-top:1px solid color-mix(in oklab,#$ink 14%,transparent);padding:30
 }
 @supports (hanging-punctuation:first){h1,h2{hanging-punctuation:first last}}
 @supports (text-spacing-trim:space-all){body{text-spacing-trim:space-all}}
+.folio{font:400 12px/1 $mono;letter-spacing:.12em;color:#$ink3;font-variant-numeric:oldstyle-nums}
+.caption{font-size:12px;line-height:1.6;color:#$ink2;max-inline-size:26em}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 """)
 
@@ -61,9 +64,9 @@ GALLERY = Template(r"""
 .hero{padding:clamp(56px,9vw,112px) 0 clamp(40px,6vw,64px)}
 .manifesto{font:600 clamp(48px,8.4vw,112px)/1.03 $serif;color:#$ink;letter-spacing:.01em;max-inline-size:11em;margin-top:22px;text-wrap:balance}
 .hero-meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:36px;font:400 12px/1 $mono;letter-spacing:.1em;color:#$ink3}
-.projects{border-bottom:1px solid color-mix(in oklab,#$ink 14%,transparent)}
+.projects{border-bottom:1px solid var(--line)}
 .project{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(12px,1.6vw,24px);
-  padding:30px 0;border-top:1px solid color-mix(in oklab,#$ink 14%,transparent);align-items:end}
+  padding:30px 0;border-top:1px solid var(--line);align-items:end}
 .project>*{grid-row:1}
 .project .idx{font:400 12px/1.4 $mono;color:#$ink3}
 .project .title{font:600 clamp(26px,3vw,38px)/1.2 $serif;color:#$ink;letter-spacing:.01em}
@@ -72,18 +75,18 @@ GALLERY = Template(r"""
 .project .year{display:block;font:500 16px/1 $serif;color:#$ink;margin-bottom:8px;font-variant-numeric:tabular-nums lining-nums}
 .project.a .idx{grid-column:1/span 1}.project.a .title{grid-column:2/span 6}.project.a .meta{grid-column:9/span 4}
 .project.b .title{grid-column:1/span 6}.project.b .idx{grid-column:7/span 1;text-align:center}.project.b .meta{grid-column:8/span 5}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid color-mix(in oklab,#$on_dark 22%,transparent);margin-top:52px}
-.fact{padding:22px 24px 0;border-right:1px solid color-mix(in oklab,#$on_dark 18%,transparent)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line-dark);margin-top:52px}
+.fact{padding:22px 24px 0;border-right:1px solid var(--line-dark-soft)}
 .fact:last-child{border-right:0}
 .fact b{display:block;font:600 clamp(30px,3.6vw,44px)/1.1 $serif;color:#$on_dark;font-variant-numeric:tabular-nums lining-nums}
 .fact span{display:block;margin-top:8px;font:400 12px/1.5 $mono;letter-spacing:.08em;color:color-mix(in oklab,#$on_dark 60%,transparent)}
 .caps{padding:clamp(56px,8vw,96px) 0}
-.cap-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid color-mix(in oklab,#$ink 14%,transparent)}
-.cap{padding:24px 24px 0;border-right:1px solid color-mix(in oklab,#$ink 12%,transparent)}
+.cap-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.cap{padding:24px 24px 0;border-right:1px solid var(--line-soft)}
 .cap:last-child{border-right:0}
 .cap h3{font:600 24px/1.3 $serif;color:#$ink;margin-bottom:10px}
 .cap p{font-size:13.5px;line-height:1.7;color:#$ink2;max-inline-size:26em}
-.talk{padding:clamp(64px,9vw,112px) 0;border-top:1px solid color-mix(in oklab,#$ink 14%,transparent)}
+.talk{padding:clamp(64px,9vw,112px) 0;border-top:1px solid var(--line)}
 .talk h2{font:600 clamp(34px,5vw,64px)/1.15 $serif;color:#$ink;max-inline-size:12em;text-wrap:balance}
 .talk p{margin-top:16px;font-size:14px;color:#$ink2;max-inline-size:32em}
 .talk a{display:inline-block;margin-top:26px;font:500 13px/1 $mono;letter-spacing:.08em;color:#$ink;border-bottom:1px solid #$accent;padding-bottom:5px;text-decoration:none}
@@ -93,8 +96,8 @@ GALLERY = Template(r"""
   .project.b .idx,.project.b .title,.project.b .meta{grid-column:1/-1}
   .project.b .idx{text-align:left}
   .facts,.cap-grid{grid-template-columns:1fr}
-  .fact,.cap{border-right:0;border-bottom:1px solid color-mix(in oklab,#$on_dark 18%,transparent);padding:20px 0}
-  .cap{border-bottom-color:color-mix(in oklab,#$ink 12%,transparent)}
+  .fact,.cap{border-right:0;border-bottom:1px solid var(--line-dark-soft);padding:20px 0}
+  .cap{border-bottom-color:var(--line-soft)}
 }
 """)
 
@@ -150,7 +153,7 @@ GALLERY_HTML = Template(r"""<!DOCTYPE html>
 <footer><div class="wrap foot">
   <div class="a">$brand · $brand_en<br>杭州 · 东信和创园 12 幢</div>
   <div class="b">周一至周五 10:00–18:00<br>+86 571 0000 0000</div>
-  <div class="c">© 2026 $brand<br>字体：思源宋体 / 思源黑体</div>
+  <div class="c">© 2026 $brand<br>字体：思源宋体 / 思源黑体<br><span class="folio">01 / 03</span></div>
 </div></footer>
 </body></html>""")
 
@@ -163,16 +166,16 @@ h1{font:600 clamp(40px,5.4vw,68px)/1.08 $serif;color:#$ink;letter-spacing:.01em;
 .deck{font-size:17px;line-height:1.75;color:#$ink2;max-inline-size:30em;text-wrap:pretty}
 .links{display:flex;gap:24px;margin-top:28px;font:500 13px/1 $mono;letter-spacing:.06em}
 .links a{text-decoration:none;border-bottom:1px solid #$accent;padding-bottom:5px;color:#$ink}
-.ledger{border:1px solid color-mix(in oklab,#$ink 16%,transparent);background:#$paper2;padding:24px;border-radius:2px}
+.ledger{border:1px solid var(--line-strong);background:#$paper2;padding:24px;border-radius:2px}
 .ledger .lab{font:500 12px/1 $mono;letter-spacing:.14em;color:#$ink3;text-transform:uppercase}
 .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0 22px}
 .metric b{display:block;font:600 34px/1 $serif;color:#$ink;font-variant-numeric:tabular-nums lining-nums}
 .metric span{display:block;margin-top:6px;font:400 12px/1.4 $mono;color:#$ink3}
 .gates{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:12px;color:#$ink2}
 .gates b{font:500 12px/1.5 $mono;color:#$ink3}
-.features{border-top:1px solid color-mix(in oklab,#$ink 14%,transparent)}
+.features{border-top:1px solid var(--line)}
 .feature{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(12px,1.6vw,24px);
-  padding:22px 0;border-bottom:1px solid color-mix(in oklab,#$ink 12%,transparent);align-items:baseline}
+  padding:22px 0;border-bottom:1px solid var(--line-soft);align-items:baseline}
 .feature .no{grid-column:1/span 1;font:400 12px/1.4 $mono;color:#$ink3}
 .feature h3{grid-column:2/span 4;font:600 20px/1.3 $serif;color:#$ink}
 .feature p{grid-column:6/span 5;font-size:13.5px;line-height:1.7;color:#$ink2}
@@ -181,14 +184,14 @@ h1{font:600 clamp(40px,5.4vw,68px)/1.08 $serif;color:#$ink;letter-spacing:.01em;
 .spec h2{grid-column:1/span 3;font:600 28px/1.2 $serif;color:#$ink}
 .spec table{grid-column:5/span 8;width:100%;border-collapse:collapse}
 .spec th{font:500 12px/1 $mono;letter-spacing:.1em;color:#$ink3;text-align:left;padding:10px 0;border-bottom:1px solid color-mix(in oklab,#$ink 22%,transparent)}
-.spec td{font-size:14px;line-height:1.6;color:#$ink2;padding:12px 0;border-bottom:1px solid color-mix(in oklab,#$ink 10%,transparent);font-variant-numeric:tabular-nums lining-nums}
-.principles{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid color-mix(in oklab,#$on_dark 22%,transparent);margin-top:48px}
-.principle{padding:22px 24px 0;border-right:1px solid color-mix(in oklab,#$on_dark 18%,transparent)}
+.spec td{font-size:14px;line-height:1.6;color:#$ink2;padding:12px 0;border-bottom:1px solid var(--line-faint);font-variant-numeric:tabular-nums lining-nums}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line-dark);margin-top:48px}
+.principle{padding:22px 24px 0;border-right:1px solid var(--line-dark-soft)}
 .principle:last-child{border-right:0}
 .principle h3{font:600 22px/1.3 $serif;color:#$on_dark;margin-bottom:10px}
 .principle p{font-size:13px;line-height:1.7;color:color-mix(in oklab,#$on_dark 70%,transparent)}
-.pricing{border-top:1px solid color-mix(in oklab,#$ink 14%,transparent)}
-.price{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;padding:20px 0;border-bottom:1px solid color-mix(in oklab,#$ink 12%,transparent);align-items:baseline}
+.pricing{border-top:1px solid var(--line)}
+.price{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--line-soft);align-items:baseline}
 .price h3{grid-column:1/span 3;font:600 20px/1.3 $serif;color:#$ink}
 .price p{grid-column:4/span 5;font-size:13px;color:#$ink2}
 .price b{grid-column:9/span 2;text-align:right;font:600 20px/1.3 $serif;color:#$ink;font-variant-numeric:tabular-nums lining-nums}
@@ -197,7 +200,7 @@ h1{font:600 clamp(40px,5.4vw,68px)/1.08 $serif;color:#$ink;letter-spacing:.01em;
   .hero-copy,.hero-ledger,.spec h2,.spec table{grid-column:1/-1}
   .feature .no{grid-column:1/span 1}.feature h3{grid-column:2/span 11}.feature p{grid-column:2/span 9}.feature .state{grid-column:2/span 11;text-align:left;margin-top:4px}
   .principles{grid-template-columns:1fr}
-  .principle{border-right:0;border-bottom:1px solid color-mix(in oklab,#$on_dark 18%,transparent);padding:20px 0}
+  .principle{border-right:0;border-bottom:1px solid var(--line-dark-soft);padding:20px 0}
   .price h3,.price p,.price b,.price a{grid-column:1/-1;text-align:left;justify-self:start}
 }
 """)
@@ -278,7 +281,7 @@ PRODUCT_HTML = Template(r"""<!DOCTYPE html>
 <footer><div class="wrap foot">
   <div class="a">Aesthete · 美学引擎<br>杭州 · 东信和创园</div>
   <div class="b">文档 / 变更 / 状态<br>hi@aesthete.example</div>
-  <div class="c">© 2026 Aesthete<br>字体：思源宋体 / 思源黑体</div>
+  <div class="c">© 2026 Aesthete<br>字体：思源宋体 / 思源黑体<br><span class="folio">01 / 03</span></div>
 </div></footer>
 </body></html>""")
 

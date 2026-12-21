@@ -59,14 +59,14 @@ def paper_ink(hexes):
 CSS = Template(r"""
 *{box-sizing:border-box;margin:0}
 html{color-scheme:light;scroll-behavior:smooth}
-body{background:#$paper;color:#$ink2;--measure:34em;font:400 17px/1.75 $sans;
+body{background:#$paper;color:#$ink2;--measure:34em;--line-strong:var(--line-strong);--line:var(--line);--line-soft:var(--line-soft);--line-faint:var(--line-faint);--line-dark:var(--line-dark);--line-dark-soft:var(--line-dark-soft);font:400 17px/1.75 $sans;
   font-synthesis:none;text-autospace:normal;font-kerning:normal;font-optical-sizing:auto;font-variant-numeric:oldstyle-nums proportional-nums;text-wrap:pretty;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(24px,6vw,96px)}
 .skip{position:absolute;left:-999px;top:10px;background:#$paper;color:#$ink;padding:10px 16px;z-index:9}
 .skip:focus{left:16px}
 :focus-visible{outline:2px solid #$accent;outline-offset:3px}
-header{border-bottom:1px solid color-mix(in oklab,#$ink 14%,transparent);padding:22px 0}
+header{border-bottom:1px solid var(--line);padding:22px 0}
 .hbar{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap}
 .brand{font:600 19px/1 $serif;letter-spacing:.02em;color:#$ink;text-decoration:none}
 .brand small{display:block;margin-top:6px;font:400 12px/1 $mono;letter-spacing:.14em;color:#$ink3}
@@ -83,18 +83,18 @@ h1{font:600 clamp(40px,5.6vw,72px)/1.1 $serif;letter-spacing:.01em;color:#$ink;
 .deck{font-size:17px;line-height:1.75;max-inline-size:30em;color:#$ink2;text-wrap:pretty}
 .hero-link{display:inline-block;margin-top:30px;font:500 13px/1 $mono;letter-spacing:.08em;
   color:#$ink;border-bottom:1px solid #$accent;padding-bottom:5px;text-decoration:none}
-.ledger{border:1px solid color-mix(in oklab,#$ink 16%,transparent);background:#$paper2;padding:24px;border-radius:2px}
+.ledger{border:1px solid var(--line-strong);background:#$paper2;padding:24px;border-radius:2px}
 .ledger .lab{font:500 12px/1 $mono;letter-spacing:.14em;color:#$ink3;text-transform:uppercase}
 .ledger .big{font:600 64px/1 $serif;color:#$ink;margin:14px 0 18px;font-variant-numeric:tabular-nums}
 .spec{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:12px;line-height:1.5;color:#$ink2}
 .spec b{font-weight:500;color:#$ink3;font-family:$mono;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
-.section{border-top:1px solid color-mix(in oklab,#$ink 14%,transparent);padding:clamp(56px,8vw,96px) 0}
+.section{border-top:1px solid var(--line);padding:clamp(56px,8vw,96px) 0}
 .shead{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(16px,2vw,24px);margin-bottom:36px}
 .shead h2{grid-column:1/span 4;font:600 clamp(28px,3.4vw,40px)/1.2 $serif;color:#$ink;letter-spacing:.01em}
 .shead p{grid-column:6/span 5;font-size:15px;line-height:1.7;color:#$ink2;max-inline-size:34em}
-.works{border-top:1px solid color-mix(in oklab,#$ink 14%,transparent)}
+.works{border-top:1px solid var(--line)}
 .work{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(12px,1.6vw,24px);
-  padding:18px 0;border-bottom:1px solid color-mix(in oklab,#$ink 12%,transparent);align-items:baseline}
+  padding:18px 0;border-bottom:1px solid var(--line-soft);align-items:baseline}
 .work .no{grid-column:1/span 1;font:400 12px/1.4 $mono;color:#$ink3}
 .work a{grid-column:2/span 4;text-decoration:none}
 .work h3{font:500 19px/1.3 $serif;color:#$ink}
@@ -105,9 +105,9 @@ h1{font:600 clamp(40px,5.6vw,72px)/1.1 $serif;letter-spacing:.01em;color:#$ink;
 .dark{background:#$dark;color:#$on_dark;border-top:0}
 .dark .shead h2{color:#$on_dark}
 .dark .shead p{color:color-mix(in oklab,#$on_dark 72%,transparent)}
-.dark .line{border-color:color-mix(in oklab,#$on_dark 22%,transparent)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid color-mix(in oklab,#$on_dark 22%,transparent)}
-.step{padding:28px 28px 0;border-right:1px solid color-mix(in oklab,#$on_dark 18%,transparent)}
+.dark .line{border-color:var(--line-dark)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line-dark)}
+.step{padding:28px 28px 0;border-right:1px solid var(--line-dark-soft)}
 .step:last-child{border-right:0}
 .step .no{font:400 12px/1 $mono;letter-spacing:.1em;color:color-mix(in oklab,#$on_dark 55%,transparent)}
 .step h3{font:500 22px/1.3 $serif;color:#$on_dark;margin:14px 0 10px}
@@ -115,7 +115,7 @@ h1{font:600 clamp(40px,5.6vw,72px)/1.1 $serif;letter-spacing:.01em;color:#$ink;
 .quote{padding:clamp(72px,10vw,120px) 0}
 .quote blockquote{font:500 clamp(28px,3.6vw,44px)/1.45 $serif;color:#$ink;max-inline-size:23em;letter-spacing:.005em}
 .quote cite{display:block;margin-top:22px;font:400 12px/1.5 $mono;letter-spacing:.08em;color:#$ink3;font-style:normal}
-.cta{padding:clamp(56px,8vw,96px) 0;border-top:1px solid color-mix(in oklab,#$ink 14%,transparent)}
+.cta{padding:clamp(56px,8vw,96px) 0;border-top:1px solid var(--line)}
 .cta .grid{align-items:end}
 .cta h2{grid-column:1/span 6;font:600 clamp(30px,4vw,48px)/1.2 $serif;color:#$ink}
 .cta p{grid-column:1/span 5;margin-top:14px;font-size:13px;line-height:1.7;color:#$ink2}
@@ -123,7 +123,7 @@ h1{font:600 clamp(40px,5.6vw,72px)/1.1 $serif;letter-spacing:.01em;color:#$ink;
 .btn{display:inline-block;background:#$accent;color:#$paper;text-decoration:none;
   font:500 13px/1 $sans;letter-spacing:.06em;padding:14px 22px;border-radius:2px;transition:opacity 150ms ease}
 .btn:hover{opacity:.9}
-footer{border-top:1px solid color-mix(in oklab,#$ink 14%,transparent);padding:30px 0;font-size:12px;line-height:1.7;color:#$ink3}
+footer{border-top:1px solid var(--line);padding:30px 0;font-size:12px;line-height:1.7;color:#$ink3}
 .foot{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
 .foot .a{grid-column:1/span 5}.foot .b{grid-column:7/span 3}.foot .c{grid-column:10/span 3;text-align:right}
 @media (max-width:900px){
@@ -132,11 +132,14 @@ footer{border-top:1px solid color-mix(in oklab,#$ink 14%,transparent);padding:30
   .work .no{grid-column:1/span 1}.work a{grid-column:2/span 11}
   .work p{grid-column:2/span 8}.work .price{grid-column:10/span 3;text-align:right}
   .steps{grid-template-columns:1fr}
-  .step{border-right:0;border-bottom:1px solid color-mix(in oklab,#$on_dark 18%,transparent);padding:24px 0}
+  .step{border-right:0;border-bottom:1px solid var(--line-dark-soft);padding:24px 0}
   .foot .a,.foot .b,.foot .c{grid-column:1/-1;text-align:left}
 }
 @supports (hanging-punctuation:first){h1,h2{hanging-punctuation:first last}}
 @supports (text-spacing-trim:space-all){body{text-spacing-trim:space-all}}
+.folio{font:400 12px/1 $mono;letter-spacing:.12em;color:#$ink3;font-variant-numeric:oldstyle-nums}
+.caption{font-size:12px;line-height:1.6;color:#$ink2;max-inline-size:26em}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 """)
 
@@ -216,7 +219,7 @@ HTML = Template(r"""<!DOCTYPE html>
 <footer><div class="wrap foot">
   <div class="a">$brand · $brand_en<br>$address</div>
   <div class="b">周三至周日 11:00–19:00<br>$phone</div>
-  <div class="c">© 2026 $brand<br>字体：思源宋体 / 思源黑体</div>
+  <div class="c">© 2026 $brand<br>字体：思源宋体 / 思源黑体<br><span class="folio">01 / 03</span></div>
 </div></footer>
 </body>
 </html>

@@ -19,14 +19,14 @@ PAL = ["FAF3DD", "5E6472", "8A93A3", "FFA69E", "AED9E0"]
 CSS = Template(r"""
 *{box-sizing:border-box;margin:0}
 html{color-scheme:light;scroll-behavior:smooth}
-body{background:#$paper;color:#$ink2;--measure:34em;font:400 17px/1.75 $sans;
+body{background:#$paper;color:#$ink2;--measure:34em;--line-strong:var(--line-strong);--line:var(--line);--line-soft:var(--line-soft);--line-faint:var(--line-faint);--line-dark:var(--line-dark);--line-dark-soft:var(--line-dark-soft);font:400 17px/1.75 $sans;
   font-synthesis:none;text-autospace:normal;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(24px,6vw,96px)}
 .skip{position:absolute;left:-999px;top:10px;background:#$paper;color:#$ink;padding:10px 16px;z-index:9}
 .skip:focus{left:16px}
 :focus-visible{outline:2px solid #$accent;outline-offset:3px}
-header{border-bottom:1px solid color-mix(in oklab,#$ink 14%,transparent);padding:22px 0}
+header{border-bottom:1px solid var(--line);padding:22px 0}
 .hbar{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap}
 .brand{font:600 19px/1 $serif;letter-spacing:.02em;color:#$ink;text-decoration:none}
 .brand small{display:block;margin-top:6px;font:400 12px/1 $mono;letter-spacing:.14em;color:#$ink3}
@@ -39,38 +39,38 @@ h1{font:600 clamp(42px,6.4vw,84px)/1.08 $serif;letter-spacing:.01em;color:#$ink;
 .deck{font-size:17px;line-height:1.75;color:#$ink2;max-inline-size:32em}
 .meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:26px;font:400 12px/1 $mono;letter-spacing:.1em;color:#$ink3}
 .dir{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(20px,4vw,64px);
-  padding:clamp(40px,5vw,64px) 0;border-top:1px solid color-mix(in oklab,#$ink 14%,transparent);align-items:center}
+  padding:clamp(40px,5vw,64px) 0;border-top:1px solid var(--line);align-items:center}
 .dir.a .copy{grid-column:1/span 5}.dir.a .preview{grid-column:7/span 6}
 .dir.b .preview{grid-column:1/span 6}.dir.b .copy{grid-column:8/span 5}
 .copy h2{font:600 clamp(28px,3.6vw,40px)/1.2 $serif;color:#$ink;letter-spacing:.01em;margin:14px 0 12px}
 .copy p{font-size:14px;line-height:1.7;color:#$ink2;max-inline-size:30em}
 .go{display:inline-block;margin-top:22px;font:500 13px/1 $mono;letter-spacing:.08em;color:#$ink;
   border-bottom:1px solid #$accent;padding-bottom:5px;text-decoration:none}
-.preview{background:#$paper2;border:1px solid color-mix(in oklab,#$ink 16%,transparent);
+.preview{background:#$paper2;border:1px solid var(--line-strong);
   padding:clamp(20px,3vw,32px);border-radius:2px}
 .pk{font:500 12px/1 $mono;letter-spacing:.16em;color:#$ink3;text-transform:uppercase}
 .big{font:600 clamp(28px,3.4vw,42px)/1.1 $serif;color:#$ink;margin:18px 0 20px;letter-spacing:.01em}
-.rule{height:1px;background:color-mix(in oklab,#$ink 16%,transparent);margin:16px 0}
+.rule{height:1px;background:var(--line-strong);margin:16px 0}
 .tiny{font-size:12px;line-height:1.6;color:#$ink2;max-inline-size:28em}
 .acc{color:#$accent}
-.prow{display:flex;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid color-mix(in oklab,#$ink 12%,transparent);font-size:13px;color:#$ink2}
+.prow{display:flex;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid var(--line-soft);font-size:13px;color:#$ink2}
 .prow span{font:400 12px/1 $mono;color:#$ink3;width:2em}
 .prow b{font:500 16px/1.4 $serif;color:#$ink;flex:1}
 .prow em{font:400 12px/1 $mono;color:#$ink3;font-style:normal}
 .metrics{display:flex;gap:32px;margin:18px 0 16px}
 .metrics b{display:block;font:600 34px/1 $serif;color:#$ink;font-variant-numeric:tabular-nums}
 .metrics span{display:block;margin-top:6px;font:400 12px/1 $mono;color:#$ink3}
-.scenes{padding:clamp(56px,8vw,96px) 0;border-top:1px solid color-mix(in oklab,#$ink 14%,transparent)}
+.scenes{padding:clamp(56px,8vw,96px) 0;border-top:1px solid var(--line)}
 .shead{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap;margin-bottom:24px}
 .shead h2{font:600 clamp(28px,3.4vw,40px)/1.2 $serif;color:#$ink}
 .shead p{font-size:14px;color:#$ink2;max-inline-size:32em}
 .sgrid{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(24px,4vw,64px)}
-.slink{display:flex;align-items:baseline;gap:14px;padding:13px 0;border-top:1px solid color-mix(in oklab,#$ink 12%,transparent);
+.slink{display:flex;align-items:baseline;gap:14px;padding:13px 0;border-top:1px solid var(--line-soft);
   text-decoration:none;font-size:15px;color:#$ink2}
 .slink span{font:400 12px/1 $mono;color:#$ink3;width:2em}
 .slink b{font-weight:500;color:#$ink}
 .slink:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-footer{border-top:1px solid color-mix(in oklab,#$ink 14%,transparent);padding:30px 0;font-size:12px;line-height:1.7;color:#$ink3}
+footer{border-top:1px solid var(--line);padding:30px 0;font-size:12px;line-height:1.7;color:#$ink3}
 .foot{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
 .foot .a{grid-column:1/span 5}.foot .b{grid-column:7/span 3}.foot .c{grid-column:10/span 3;text-align:right}
 @media (max-width:900px){
@@ -79,6 +79,9 @@ footer{border-top:1px solid color-mix(in oklab,#$ink 14%,transparent);padding:30
   .sgrid{grid-template-columns:1fr}
   .foot .a,.foot .b,.foot .c{grid-column:1/-1;text-align:left}
 }
+.folio{font:400 12px/1 $mono;letter-spacing:.12em;color:#$ink3;font-variant-numeric:oldstyle-nums}
+.caption{font-size:12px;line-height:1.6;color:#$ink2;max-inline-size:26em}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 """)
 
@@ -174,7 +177,7 @@ HTML = Template(r"""<!DOCTYPE html>
 <footer><div class="wrap foot">
   <div class="a">aesthete-agent · Gallery 2026<br>Paper &amp; Ink directions</div>
   <div class="b">Docs / Changelog<br>docsor.cn</div>
-  <div class="c">© 2026 aesthete-agent<br>字体：思源宋体 / 思源黑体</div>
+  <div class="c">© 2026 aesthete-agent<br>字体：思源宋体 / 思源黑体<br><span class="folio">01 / 03</span></div>
 </div></footer>
 </body></html>""")
 

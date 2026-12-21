@@ -6,14 +6,14 @@
 <style>
 *{box-sizing:border-box;margin:0}
 html{color-scheme:light;scroll-behavior:smooth}
-body{background:#F4F3EA;color:#50544C;--measure:34em;font:400 17px/1.75 "PingFang SC","Noto Sans CJK SC","Noto Sans SC","Microsoft YaHei","Source Han Sans SC","Segoe UI",sans-serif;
+body{background:#F4F3EA;color:#50544C;--measure:34em;--line-strong:var(--line-strong);--line:var(--line);--line-soft:var(--line-soft);--line-faint:var(--line-faint);--line-dark:var(--line-dark);--line-dark-soft:var(--line-dark-soft);font:400 17px/1.75 "PingFang SC","Noto Sans CJK SC","Noto Sans SC","Microsoft YaHei","Source Han Sans SC","Segoe UI",sans-serif;
   font-synthesis:none;text-autospace:normal;font-kerning:normal;font-optical-sizing:auto;font-variant-numeric:oldstyle-nums proportional-nums;text-wrap:pretty;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(24px,6vw,96px)}
 .skip{position:absolute;left:-999px;top:10px;background:#F4F3EA;color:#171B13;padding:10px 16px;z-index:9}
 .skip:focus{left:16px}
 :focus-visible{outline:2px solid #8D4900;outline-offset:3px}
-header{border-bottom:1px solid color-mix(in oklab,#171B13 14%,transparent);padding:22px 0}
+header{border-bottom:1px solid var(--line);padding:22px 0}
 .hbar{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap}
 .brand{font:600 19px/1 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;letter-spacing:.02em;color:#171B13;text-decoration:none}
 .brand small{display:block;margin-top:6px;font:400 12px/1 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;letter-spacing:.14em;color:#7E827A}
@@ -21,14 +21,14 @@ header{border-bottom:1px solid color-mix(in oklab,#171B13 14%,transparent);paddi
 .nav a{text-decoration:none;border-bottom:1px solid transparent;padding-bottom:3px;transition:border-color 150ms ease}
 .nav a:hover{border-bottom-color:#8D4900}
 .kicker{font:500 12px/1 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;letter-spacing:.18em;text-transform:uppercase;color:#8D4900}
-.section{border-top:1px solid color-mix(in oklab,#171B13 14%,transparent);padding:clamp(56px,8vw,96px) 0}
+.section{border-top:1px solid var(--line);padding:clamp(56px,8vw,96px) 0}
 .shead{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(16px,2vw,24px);margin-bottom:36px}
 .shead h2{grid-column:1/span 4;font:600 clamp(28px,3.4vw,40px)/1.2 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#171B13;letter-spacing:.01em}
 .shead p{grid-column:6/span 5;font-size:14px;line-height:1.7;color:#50544C;max-inline-size:34em}
 .inverse{background:#0A0F06;color:#E9E8E0;padding:clamp(72px,10vw,128px) 0}
 .inverse .k{font:500 12px/1 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;letter-spacing:.18em;color:color-mix(in oklab,#E9E8E0 55%,transparent);text-transform:uppercase}
 .inverse .stmt{font:600 clamp(32px,4.4vw,52px)/1.3 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#E9E8E0;max-inline-size:20em;margin-top:18px;text-wrap:balance}
-footer{border-top:1px solid color-mix(in oklab,#171B13 14%,transparent);padding:30px 0;font-size:12px;line-height:1.7;color:#7E827A}
+footer{border-top:1px solid var(--line);padding:30px 0;font-size:12px;line-height:1.7;color:#7E827A}
 .foot{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
 .foot .a{grid-column:1/span 5}.foot .b{grid-column:7/span 3}.foot .c{grid-column:10/span 3;text-align:right}
 @media (max-width:900px){
@@ -37,14 +37,17 @@ footer{border-top:1px solid color-mix(in oklab,#171B13 14%,transparent);padding:
 }
 @supports (hanging-punctuation:first){h1,h2{hanging-punctuation:first last}}
 @supports (text-spacing-trim:space-all){body{text-spacing-trim:space-all}}
+.folio{font:400 12px/1 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;letter-spacing:.12em;color:#7E827A;font-variant-numeric:oldstyle-nums}
+.caption{font-size:12px;line-height:1.6;color:#50544C;max-inline-size:26em}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 
 .hero{padding:clamp(56px,9vw,112px) 0 clamp(40px,6vw,64px)}
 .manifesto{font:600 clamp(48px,8.4vw,112px)/1.03 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#171B13;letter-spacing:.01em;max-inline-size:11em;margin-top:22px;text-wrap:balance}
 .hero-meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:36px;font:400 12px/1 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;letter-spacing:.1em;color:#7E827A}
-.projects{border-bottom:1px solid color-mix(in oklab,#171B13 14%,transparent)}
+.projects{border-bottom:1px solid var(--line)}
 .project{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(12px,1.6vw,24px);
-  padding:30px 0;border-top:1px solid color-mix(in oklab,#171B13 14%,transparent);align-items:end}
+  padding:30px 0;border-top:1px solid var(--line);align-items:end}
 .project>*{grid-row:1}
 .project .idx{font:400 12px/1.4 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;color:#7E827A}
 .project .title{font:600 clamp(26px,3vw,38px)/1.2 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#171B13;letter-spacing:.01em}
@@ -53,18 +56,18 @@ footer{border-top:1px solid color-mix(in oklab,#171B13 14%,transparent);padding:
 .project .year{display:block;font:500 16px/1 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#171B13;margin-bottom:8px;font-variant-numeric:tabular-nums lining-nums}
 .project.a .idx{grid-column:1/span 1}.project.a .title{grid-column:2/span 6}.project.a .meta{grid-column:9/span 4}
 .project.b .title{grid-column:1/span 6}.project.b .idx{grid-column:7/span 1;text-align:center}.project.b .meta{grid-column:8/span 5}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid color-mix(in oklab,#E9E8E0 22%,transparent);margin-top:52px}
-.fact{padding:22px 24px 0;border-right:1px solid color-mix(in oklab,#E9E8E0 18%,transparent)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line-dark);margin-top:52px}
+.fact{padding:22px 24px 0;border-right:1px solid var(--line-dark-soft)}
 .fact:last-child{border-right:0}
 .fact b{display:block;font:600 clamp(30px,3.6vw,44px)/1.1 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#E9E8E0;font-variant-numeric:tabular-nums lining-nums}
 .fact span{display:block;margin-top:8px;font:400 12px/1.5 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;letter-spacing:.08em;color:color-mix(in oklab,#E9E8E0 60%,transparent)}
 .caps{padding:clamp(56px,8vw,96px) 0}
-.cap-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid color-mix(in oklab,#171B13 14%,transparent)}
-.cap{padding:24px 24px 0;border-right:1px solid color-mix(in oklab,#171B13 12%,transparent)}
+.cap-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.cap{padding:24px 24px 0;border-right:1px solid var(--line-soft)}
 .cap:last-child{border-right:0}
 .cap h3{font:600 24px/1.3 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#171B13;margin-bottom:10px}
 .cap p{font-size:13.5px;line-height:1.7;color:#50544C;max-inline-size:26em}
-.talk{padding:clamp(64px,9vw,112px) 0;border-top:1px solid color-mix(in oklab,#171B13 14%,transparent)}
+.talk{padding:clamp(64px,9vw,112px) 0;border-top:1px solid var(--line)}
 .talk h2{font:600 clamp(34px,5vw,64px)/1.15 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#171B13;max-inline-size:12em;text-wrap:balance}
 .talk p{margin-top:16px;font-size:14px;color:#50544C;max-inline-size:32em}
 .talk a{display:inline-block;margin-top:26px;font:500 13px/1 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;letter-spacing:.08em;color:#171B13;border-bottom:1px solid #8D4900;padding-bottom:5px;text-decoration:none}
@@ -74,8 +77,8 @@ footer{border-top:1px solid color-mix(in oklab,#171B13 14%,transparent);padding:
   .project.b .idx,.project.b .title,.project.b .meta{grid-column:1/-1}
   .project.b .idx{text-align:left}
   .facts,.cap-grid{grid-template-columns:1fr}
-  .fact,.cap{border-right:0;border-bottom:1px solid color-mix(in oklab,#E9E8E0 18%,transparent);padding:20px 0}
-  .cap{border-bottom-color:color-mix(in oklab,#171B13 12%,transparent)}
+  .fact,.cap{border-right:0;border-bottom:1px solid var(--line-dark-soft);padding:20px 0}
+  .cap{border-bottom-color:var(--line-soft)}
 }
 </style></head>
 <body data-direction="gallery">
@@ -129,6 +132,6 @@ footer{border-top:1px solid color-mix(in oklab,#171B13 14%,transparent);padding:
 <footer><div class="wrap foot">
   <div class="a">青苔设计事务所 · MOSSTYPE<br>杭州 · 东信和创园 12 幢</div>
   <div class="b">周一至周五 10:00–18:00<br>+86 571 0000 0000</div>
-  <div class="c">© 2026 青苔设计事务所<br>字体：思源宋体 / 思源黑体</div>
+  <div class="c">© 2026 青苔设计事务所<br>字体：思源宋体 / 思源黑体<br><span class="folio">01 / 03</span></div>
 </div></footer>
 </body></html>
