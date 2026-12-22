@@ -2078,6 +2078,9 @@ def cmd_direction(args):
     d = getattr(args, "direction", "editorial")
     if d == "editorial":
         html = art_direction.build(hexes, out, brand=args.brand or "夜松工作室")
+    elif d == "report":
+        import report_direction
+        html = report_direction.build_report(hexes, out)
     else:
         import art_directions_more as more
         if d == "gallery":
@@ -2641,7 +2644,7 @@ def main():
     s.add_argument("--palette", required=True, help="色板,逗号分隔 hex(≥3)")
     s.add_argument("--brand", default=None, help="品牌名(默认按方向)")
     s.add_argument("--direction", default="editorial",
-                   choices=["editorial", "gallery", "product"], help="Paper & Ink 方向")
+                   choices=["editorial", "gallery", "product", "report"], help="Paper & Ink 方向")
     s.add_argument("--out", default=None, help="输出 HTML 路径")
     s.set_defaults(fn=cmd_direction)
 

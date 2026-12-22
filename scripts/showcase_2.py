@@ -100,9 +100,9 @@ HTML = Template(r"""<!DOCTYPE html>
 <main id="main">
 <section class="hero"><div class="wrap">
   <p class="kicker">Gallery 2026 — Paper &amp; Ink</p>
-  <h1>三种方向，<br>十幕场景。</h1>
+  <h1>四种方向，<br>十幕场景。</h1>
   <p class="deck">默认即最佳：纸、墨、单点强调。每个方向都能直接生成整页，不用从空白画布开始。</p>
-  <div class="meta"><span>3 directions</span><span>10 scenes</span><span>119 palettes</span><span>0 network</span></div>
+  <div class="meta"><span>4 directions</span><span>10 scenes</span><span>119 palettes</span><span>0 network</span></div>
 </div></section>
 
 <section id="directions"><div class="wrap">
@@ -151,6 +151,21 @@ HTML = Template(r"""<!DOCTYPE html>
       <div class="prow"><span>01</span><b>机械闸</b><em>PASS/FAIL</em></div>
       <div class="prow"><span>02</span><b>令牌</b><em>DTCG</em></div>
       <div class="prow"><span>03</span><b>方向</b><em>3 modes</em></div>
+    </div>
+  </article>
+
+  <article class="dir b">
+    <div class="preview">
+      <p class="pk">Annual report / 2026</p>
+      <div class="metrics"><div><b>82%</b><span>首轮过闸</span></div><div><b>5.2%</b><span>强调面积</span></div><div><b>34em</b><span>行长</span></div></div>
+      <div class="prow"><span>01</span><b>默认决定上限</b><em>82%</em></div>
+      <div class="prow"><span>02</span><b>面积决定气质</b><em>5.2%</em></div>
+    </div>
+    <div class="copy">
+      <p class="kicker">04 / Report</p>
+      <h2>报告与数据</h2>
+      <p>密集表格、tabular、脚注与平铺条形图；用数据页证明审美不是口号。</p>
+      <a class="go" href="report-2026.html">打开 Report 2026 &rarr;</a>
     </div>
   </article>
 </div></section>

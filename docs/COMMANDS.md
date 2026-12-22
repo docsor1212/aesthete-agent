@@ -144,14 +144,14 @@ options:
 
 ```
 usage: palette_forge.py direction [-h] --palette PALETTE [--brand BRAND]
-                                  [--direction {editorial,gallery,product}]
+                                  [--direction {editorial,gallery,product,report}]
                                   [--out OUT]
 
 options:
   -h, --help            show this help message and exit
   --palette PALETTE     色板,逗号分隔 hex(≥3)
   --brand BRAND         品牌名(默认按方向)
-  --direction {editorial,gallery,product}
+  --direction {editorial,gallery,product,report}
                         Paper & Ink 方向
   --out OUT             输出 HTML 路径
 ```
