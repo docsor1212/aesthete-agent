@@ -13,6 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 from art_direction import paper_ink  # noqa: E402
+import dataviz as dv  # noqa: E402
 
 FONTS = {
     "serif": '"Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif',
@@ -77,6 +78,8 @@ td{font-size:14px;line-height:1.6;color:#$ink2;padding:12px 0;
 td.num,th.num{text-align:right}
 tr.total td{color:#$ink;font-weight:500;border-bottom-color:var(--line-strong)}
 .bars{margin-top:28px;display:flex;flex-direction:column;gap:10px}
+.viz{margin-top:36px}
+.viz-svg{display:block;width:100%;height:auto;max-width:100%}
 .bar-row{display:grid;grid-template-columns:7em 1fr 4.5em;gap:16px;align-items:center;font-size:12px;color:#$ink3}
 .bar-track{height:10px;background:var(--line-faint);position:relative}
 .bar-fill{height:100%;background:#$ink;display:block}
@@ -171,6 +174,8 @@ HTML = Template(r"""<!DOCTYPE html>
     <div class="bar-row"><span>2026</span><span class="bar-track"><span class="bar-fill acc" style="width:82%"></span></span><b>82%</b></div>
   </div>
   <p class="caption" style="margin-top:14px">图 01 — 首轮过闸率；2026 为当前引擎自测，非用户调研。</p>
+  <figure class="viz" data-viz="line">$trend
+  <figcaption class="caption" style="margin-top:10px">图 02 — 同一组数据的趋势读法；纵轴不从零起，已标注刻度。</figcaption></figure>
 </div></section>
 
 <section class="inverse"><div class="wrap">
@@ -189,7 +194,7 @@ HTML = Template(r"""<!DOCTYPE html>
     <p><b>样本</b> 119 板实证库 × 四道机械闸（对比度/色盲/slop/字号）；2026 回归 342 项。</p>
     <p><b>口径</b> 过闸率=四闸全过且 lint 0 P0/P1；强调面积=渲染实测 areaRatio；行长=正文字符/汉字数换算。</p>
     <p><b>限制</b> 自测数据，不含真实用户阅读实验；品牌样本以公开站点结构观察为主。</p>
-    <p><a href="editorial-2026.html">Editorial</a> · <a href="gallery-2026.html">Gallery</a> · <a href="product-2026.html">Product</a> · <a href="showcase.html">Showcase</a></p>
+    <p><a href="editorial-2026.html">Editorial</a> · <a href="gallery-2026.html">Gallery</a> · <a href="product-2026.html">Product</a> · <a href="dataviz-2026.html">Dataviz</a> · <a href="showcase.html">Showcase</a></p>
   </div>
 </div></section>
 </main>
@@ -205,6 +210,12 @@ def build_report(hexes, out=None):
     c = paper_ink(hexes)
     d = dict(c)
     d.update(FONTS)
+    trend = dv.line_chart([61, 74, 82], ["2024", "2025", "2026"],
+                          width=980, height=300, ink=c["ink"], muted=c["ink3"],
+                          accent=c["accent"], unit="%", title="首轮过闸率趋势",
+                          desc="2024 61%；2025 74%；2026 82%；引擎自测。",
+                          idp="rpt-trend")
+    d.update(trend=trend)
     d.update(css=CSS.substitute(**d),
              meta=",".join((c["paper"], c["paper2"], c["ink"], c["ink2"],
                             c["ink3"], c["accent"], c["dark"], c["on_dark"])))
