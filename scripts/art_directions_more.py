@@ -18,7 +18,7 @@ from string import Template
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-from art_direction import paper_ink, night_ink, apply_mode  # noqa: E402
+from art_direction import paper_ink, night_ink, apply_mode, print_css  # noqa: E402
 
 COMMON = Template(r"""
 *{box-sizing:border-box;margin:0}
@@ -327,7 +327,7 @@ def build_gallery(hexes, out=None, brand="青苔设计事务所", brand_en="MOSS
         '<div class="project %s"><span class="idx">%s</span><h3 class="title">%s</h3>'
         '<div class="meta"><span class="year">%s</span>%s<b>%s</b></div></div>'
         % (cls, no, title, year, kind, desc) for no, title, kind, desc, year, cls in projects)
-    css = _css(c, GALLERY)
+    css = _css(c, GALLERY) + print_css(paper_ink(hexes) if mode == "dark" else c)
     d = dict(c)
     d.update(FONTS)
     d.update(css=css, meta=_meta(c), brand=brand, brand_en=brand_en, projects=rows)
@@ -336,7 +336,7 @@ def build_gallery(hexes, out=None, brand="青苔设计事务所", brand_en="MOSS
 
 def build_product(hexes, out=None, mode="light"):
     c = night_ink(hexes) if mode == "dark" else paper_ink(hexes)
-    css = _css(c, PRODUCT)
+    css = _css(c, PRODUCT) + print_css(paper_ink(hexes) if mode == "dark" else c)
     d = dict(c)
     d.update(FONTS)
     d.update(css=css, meta=_meta(c))

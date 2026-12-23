@@ -87,6 +87,78 @@ footer{border-top:1px solid var(--line);padding:30px 0;font-size:12px;line-heigh
   .foot .a,.foot .b,.foot .c{grid-column:1/-1;text-align:left}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+@page{size:A4;margin:16mm 14mm 18mm}
+@media print{
+  html{color-scheme:light}
+  body{background:#FEFDFB!important;color:#191A18!important;font-size:12px;line-height:1.55}
+  .wrap{max-width:none;padding:0}
+  .skip,.skip-link,.nav,header nav,.btn{display:none!important}
+  header{border-bottom:1px solid #191A18;padding:0 0 8px}
+  .brand small{color:#525351!important}
+  .hero{padding:14mm 0 8mm}
+  .section,.dark,.inverse,.method,.cta,.quote{padding:9mm 0}
+  .dark,.inverse{break-inside:avoid;background:transparent!important;color:#191A18!important;
+    border-top:1px solid #191A18;border-bottom:1px solid #191A18}
+  .dark *,.inverse *{color:#191A18!important;background:transparent!important}
+  .dark .step,.dark .principle{border-color:#191A18!important}
+  .ledger{background:transparent!important;border-color:#191A18!important}
+  .hero-copy{grid-column:1/span 7!important}
+  .hero-aside{grid-column:9/span 4!important;margin-top:0!important}
+  .hero-ledger{grid-column:9/span 4!important}
+  .shead{break-after:avoid}
+  .shead h2{grid-column:1/span 4!important}
+  .shead p{grid-column:6/span 5!important}
+  .finding .no{grid-column:1/span 1!important}
+  .finding h3{grid-column:2/span 4!important}
+  .finding p{grid-column:6/span 5!important}
+  .finding .val{grid-column:11/span 2!important;text-align:right!important}
+  .method h2{grid-column:1/span 3!important}
+  .method .notes{grid-column:5/span 8!important}
+  .cta h2{grid-column:1/span 6!important}
+  .cta p{grid-column:1/span 5!important}
+  .cta .act{grid-column:9/span 4!important;text-align:right!important}
+  .work .no{grid-column:1/span 1!important}
+  .work a{grid-column:2/span 4!important}
+  .work p{grid-column:6/span 4!important}
+  .work .price{grid-column:10/span 3!important;text-align:right!important}
+  .steps,.facts,.cap-grid,.principles{grid-template-columns:repeat(3,1fr)!important}
+  .step,.fact,.cap,.principle{border-right:1px solid #191A18!important;border-bottom:0!important;padding:0 12px!important}
+  .step:last-child,.fact:last-child,.cap:last-child,.principle:last-child{border-right:0!important}
+  .project>*{grid-row:1!important}
+  .project.a .idx{grid-column:1/span 1!important}
+  .project.a .title{grid-column:2/span 6!important}
+  .project.a .meta{grid-column:9/span 4!important}
+  .project.b .title{grid-column:1/span 6!important}
+  .project.b .idx{grid-column:7/span 1!important;text-align:center!important}
+  .project.b .meta{grid-column:8/span 5!important}
+  .feature .no{grid-column:1/span 1!important}
+  .feature h3{grid-column:2/span 4!important}
+  .feature p{grid-column:6/span 5!important}
+  .feature .state{grid-column:11/span 2!important;text-align:right!important;margin-top:0!important}
+  .price h3{grid-column:1/span 3!important}
+  .price p{grid-column:4/span 5!important}
+  .price b{grid-column:9/span 2!important;text-align:right!important}
+  .price a{grid-column:11/span 2!important;text-align:right!important;justify-self:end!important}
+  .foot .a{grid-column:1/span 5!important}
+  .foot .b{grid-column:7/span 3!important}
+  .foot .c{grid-column:10/span 3!important;text-align:right!important}
+  .multiples{grid-template-columns:1fr 1fr!important}
+  h1{font-size:2.8em;line-height:1.2}
+  h2{font-size:1.8em}
+  h3{font-size:1.3em}
+  p,li{orphans:3;widows:3}
+  figure,table,tr,.work,.step,.finding,.project,.mcell,.principle{break-inside:avoid}
+  thead{display:table-header-group}
+  a{color:inherit!important;text-decoration:none}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:12px;color:#525351}
+  .viz-svg{max-width:100%!important;break-inside:avoid}
+  svg,.bar-fill{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .mcell{border-color:#525351!important}
+  footer{border-top:1px solid #191A18;padding-top:8mm}
+  .folio,.caption{color:#525351!important}
+  .folio{display:none!important}
+}
 </style></head>
 <body data-direction="dataviz">
 <a class="skip" href="#main">跳到主内容</a>

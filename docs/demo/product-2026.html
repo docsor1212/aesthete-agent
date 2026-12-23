@@ -1,34 +1,34 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="aesthete-palette" content="F5F1F1,EAE5E5,17191F,505259,7E8086,78553C,0B0D13,EAE7E7">
+<meta name="aesthete-palette" content="F6F2EB,EBE5DD,191A18,525351,7F817E,A42744,0C0E0B,EBE7E2">
 <title>Aesthete — 把配色做成可验收的工艺</title>
 <style>
 *{box-sizing:border-box;margin:0}
 html{color-scheme:light;scroll-behavior:smooth}
-body{background:#F5F1F1;color:#505259;--measure:34em;--line-strong:var(--line-strong);--line:var(--line);--line-soft:var(--line-soft);--line-faint:var(--line-faint);--line-dark:var(--line-dark);--line-dark-soft:var(--line-dark-soft);font:400 17px/1.75 "PingFang SC","Noto Sans CJK SC","Noto Sans SC","Microsoft YaHei","Source Han Sans SC","Segoe UI",sans-serif;
+body{background:#F6F2EB;color:#525351;--measure:34em;--line-strong:var(--line-strong);--line:var(--line);--line-soft:var(--line-soft);--line-faint:var(--line-faint);--line-dark:var(--line-dark);--line-dark-soft:var(--line-dark-soft);font:400 17px/1.75 "PingFang SC","Noto Sans CJK SC","Noto Sans SC","Microsoft YaHei","Source Han Sans SC","Segoe UI",sans-serif;
   font-synthesis:none;text-autospace:normal;font-kerning:normal;font-optical-sizing:auto;font-variant-numeric:oldstyle-nums proportional-nums;text-wrap:pretty;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(24px,6vw,96px)}
-.skip{position:absolute;left:-999px;top:10px;background:#F5F1F1;color:#17191F;padding:10px 16px;z-index:9}
+.skip{position:absolute;left:-999px;top:10px;background:#F6F2EB;color:#191A18;padding:10px 16px;z-index:9}
 .skip:focus{left:16px}
-:focus-visible{outline:2px solid #78553C;outline-offset:3px}
+:focus-visible{outline:2px solid #A42744;outline-offset:3px}
 header{border-bottom:1px solid var(--line);padding:22px 0}
 .hbar{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap}
-.brand{font:600 19px/1 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;letter-spacing:.02em;color:#17191F;text-decoration:none}
-.brand small{display:block;margin-top:6px;font:400 12px/1 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;letter-spacing:.14em;color:#7E8086}
-.nav{display:flex;gap:26px;font:400 13px/1 "PingFang SC","Noto Sans CJK SC","Noto Sans SC","Microsoft YaHei","Source Han Sans SC","Segoe UI",sans-serif;letter-spacing:.04em;color:#505259}
+.brand{font:600 19px/1 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;letter-spacing:.02em;color:#191A18;text-decoration:none}
+.brand small{display:block;margin-top:6px;font:400 12px/1 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;letter-spacing:.14em;color:#7F817E}
+.nav{display:flex;gap:26px;font:400 13px/1 "PingFang SC","Noto Sans CJK SC","Noto Sans SC","Microsoft YaHei","Source Han Sans SC","Segoe UI",sans-serif;letter-spacing:.04em;color:#525351}
 .nav a{text-decoration:none;border-bottom:1px solid transparent;padding-bottom:3px;transition:border-color 150ms ease}
-.nav a:hover{border-bottom-color:#78553C}
-.kicker{font:500 12px/1 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;letter-spacing:.18em;text-transform:uppercase;color:#78553C}
+.nav a:hover{border-bottom-color:#A42744}
+.kicker{font:500 12px/1 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;letter-spacing:.18em;text-transform:uppercase;color:#A42744}
 .section{border-top:1px solid var(--line);padding:clamp(56px,8vw,96px) 0}
 .shead{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(16px,2vw,24px);margin-bottom:36px}
-.shead h2{grid-column:1/span 4;font:600 clamp(28px,3.4vw,40px)/1.2 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#17191F;letter-spacing:.01em}
-.shead p{grid-column:6/span 5;font-size:14px;line-height:1.7;color:#505259;max-inline-size:34em}
-.inverse{background:#0B0D13;color:#EAE7E7;padding:clamp(72px,10vw,128px) 0}
-.inverse .k{font:500 12px/1 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;letter-spacing:.18em;color:color-mix(in oklab,#EAE7E7 55%,transparent);text-transform:uppercase}
-.inverse .stmt{font:600 clamp(32px,4.4vw,52px)/1.3 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#EAE7E7;max-inline-size:20em;margin-top:18px;text-wrap:balance}
-footer{border-top:1px solid var(--line);padding:30px 0;font-size:12px;line-height:1.7;color:#7E8086}
+.shead h2{grid-column:1/span 4;font:600 clamp(28px,3.4vw,40px)/1.2 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#191A18;letter-spacing:.01em}
+.shead p{grid-column:6/span 5;font-size:14px;line-height:1.7;color:#525351;max-inline-size:34em}
+.inverse{background:#0C0E0B;color:#EBE7E2;padding:clamp(72px,10vw,128px) 0}
+.inverse .k{font:500 12px/1 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;letter-spacing:.18em;color:color-mix(in oklab,#EBE7E2 55%,transparent);text-transform:uppercase}
+.inverse .stmt{font:600 clamp(32px,4.4vw,52px)/1.3 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#EBE7E2;max-inline-size:20em;margin-top:18px;text-wrap:balance}
+footer{border-top:1px solid var(--line);padding:30px 0;font-size:12px;line-height:1.7;color:#7F817E}
 .foot{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
 .foot .a{grid-column:1/span 5}.foot .b{grid-column:7/span 3}.foot .c{grid-column:10/span 3;text-align:right}
 @media (max-width:900px){
@@ -37,8 +37,8 @@ footer{border-top:1px solid var(--line);padding:30px 0;font-size:12px;line-heigh
 }
 @supports (hanging-punctuation:first){h1,h2{hanging-punctuation:first last}}
 @supports (text-spacing-trim:space-all){body{text-spacing-trim:space-all}}
-.folio{font:400 12px/1 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;letter-spacing:.12em;color:#7E8086;font-variant-numeric:oldstyle-nums}
-.caption{font-size:12px;line-height:1.6;color:#505259;max-inline-size:26em}
+.folio{font:400 12px/1 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;letter-spacing:.12em;color:#7F817E;font-variant-numeric:oldstyle-nums}
+.caption{font-size:12px;line-height:1.6;color:#525351;max-inline-size:26em}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 
@@ -46,46 +46,118 @@ footer{border-top:1px solid var(--line);padding:30px 0;font-size:12px;line-heigh
 .hero-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(20px,3vw,40px);align-items:end}
 .hero-copy{grid-column:1/span 7}
 .hero-ledger{grid-column:9/span 4}
-h1{font:600 clamp(40px,5.4vw,68px)/1.08 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#17191F;letter-spacing:.01em;margin:20px 0 22px;max-inline-size:10em;text-wrap:balance}
-.deck{font-size:17px;line-height:1.75;color:#505259;max-inline-size:30em;text-wrap:pretty}
+h1{font:600 clamp(40px,5.4vw,68px)/1.08 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#191A18;letter-spacing:.01em;margin:20px 0 22px;max-inline-size:10em;text-wrap:balance}
+.deck{font-size:17px;line-height:1.75;color:#525351;max-inline-size:30em;text-wrap:pretty}
 .links{display:flex;gap:24px;margin-top:28px;font:500 13px/1 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;letter-spacing:.06em}
-.links a{text-decoration:none;border-bottom:1px solid #78553C;padding-bottom:5px;color:#17191F}
-.ledger{border:1px solid var(--line-strong);background:#EAE5E5;padding:24px;border-radius:2px}
-.ledger .lab{font:500 12px/1 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;letter-spacing:.14em;color:#7E8086;text-transform:uppercase}
+.links a{text-decoration:none;border-bottom:1px solid #A42744;padding-bottom:5px;color:#191A18}
+.ledger{border:1px solid var(--line-strong);background:#EBE5DD;padding:24px;border-radius:2px}
+.ledger .lab{font:500 12px/1 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;letter-spacing:.14em;color:#7F817E;text-transform:uppercase}
 .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0 22px}
-.metric b{display:block;font:600 34px/1 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#17191F;font-variant-numeric:tabular-nums lining-nums}
-.metric span{display:block;margin-top:6px;font:400 12px/1.4 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;color:#7E8086}
-.gates{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:12px;color:#505259}
-.gates b{font:500 12px/1.5 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;color:#7E8086}
+.metric b{display:block;font:600 34px/1 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#191A18;font-variant-numeric:tabular-nums lining-nums}
+.metric span{display:block;margin-top:6px;font:400 12px/1.4 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;color:#7F817E}
+.gates{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:12px;color:#525351}
+.gates b{font:500 12px/1.5 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;color:#7F817E}
 .features{border-top:1px solid var(--line)}
 .feature{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(12px,1.6vw,24px);
   padding:22px 0;border-bottom:1px solid var(--line-soft);align-items:baseline}
-.feature .no{grid-column:1/span 1;font:400 12px/1.4 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;color:#7E8086}
-.feature h3{grid-column:2/span 4;font:600 20px/1.3 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#17191F}
-.feature p{grid-column:6/span 5;font-size:13.5px;line-height:1.7;color:#505259}
-.feature .state{grid-column:11/span 2;text-align:right;font:400 12px/1.4 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;color:#7E8086}
+.feature .no{grid-column:1/span 1;font:400 12px/1.4 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;color:#7F817E}
+.feature h3{grid-column:2/span 4;font:600 20px/1.3 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#191A18}
+.feature p{grid-column:6/span 5;font-size:13.5px;line-height:1.7;color:#525351}
+.feature .state{grid-column:11/span 2;text-align:right;font:400 12px/1.4 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;color:#7F817E}
 .spec{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(16px,2vw,24px);padding:0}
-.spec h2{grid-column:1/span 3;font:600 28px/1.2 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#17191F}
+.spec h2{grid-column:1/span 3;font:600 28px/1.2 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#191A18}
 .spec table{grid-column:5/span 8;width:100%;border-collapse:collapse}
-.spec th{font:500 12px/1 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;letter-spacing:.1em;color:#7E8086;text-align:left;padding:10px 0;border-bottom:1px solid color-mix(in oklab,#17191F 22%,transparent)}
-.spec td{font-size:14px;line-height:1.6;color:#505259;padding:12px 0;border-bottom:1px solid var(--line-faint);font-variant-numeric:tabular-nums lining-nums}
+.spec th{font:500 12px/1 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;letter-spacing:.1em;color:#7F817E;text-align:left;padding:10px 0;border-bottom:1px solid color-mix(in oklab,#191A18 22%,transparent)}
+.spec td{font-size:14px;line-height:1.6;color:#525351;padding:12px 0;border-bottom:1px solid var(--line-faint);font-variant-numeric:tabular-nums lining-nums}
 .principles{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line-dark);margin-top:48px}
 .principle{padding:22px 24px 0;border-right:1px solid var(--line-dark-soft)}
 .principle:last-child{border-right:0}
-.principle h3{font:600 22px/1.3 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#EAE7E7;margin-bottom:10px}
-.principle p{font-size:13px;line-height:1.7;color:color-mix(in oklab,#EAE7E7 70%,transparent)}
+.principle h3{font:600 22px/1.3 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#EBE7E2;margin-bottom:10px}
+.principle p{font-size:13px;line-height:1.7;color:color-mix(in oklab,#EBE7E2 70%,transparent)}
 .pricing{border-top:1px solid var(--line)}
 .price{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--line-soft);align-items:baseline}
-.price h3{grid-column:1/span 3;font:600 20px/1.3 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#17191F}
-.price p{grid-column:4/span 5;font-size:13px;color:#505259}
-.price b{grid-column:9/span 2;text-align:right;font:600 20px/1.3 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#17191F;font-variant-numeric:tabular-nums lining-nums}
-.price a{grid-column:11/span 2;text-align:right;font:500 12px/1 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;letter-spacing:.06em;color:#78553C;text-decoration:none;border-bottom:1px solid #78553C;padding-bottom:4px;justify-self:end}
+.price h3{grid-column:1/span 3;font:600 20px/1.3 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#191A18}
+.price p{grid-column:4/span 5;font-size:13px;color:#525351}
+.price b{grid-column:9/span 2;text-align:right;font:600 20px/1.3 "Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif;color:#191A18;font-variant-numeric:tabular-nums lining-nums}
+.price a{grid-column:11/span 2;text-align:right;font:500 12px/1 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;letter-spacing:.06em;color:#A42744;text-decoration:none;border-bottom:1px solid #A42744;padding-bottom:4px;justify-self:end}
 @media (max-width:900px){
   .hero-copy,.hero-ledger,.spec h2,.spec table{grid-column:1/-1}
   .feature .no{grid-column:1/span 1}.feature h3{grid-column:2/span 11}.feature p{grid-column:2/span 9}.feature .state{grid-column:2/span 11;text-align:left;margin-top:4px}
   .principles{grid-template-columns:1fr}
   .principle{border-right:0;border-bottom:1px solid var(--line-dark-soft);padding:20px 0}
   .price h3,.price p,.price b,.price a{grid-column:1/-1;text-align:left;justify-self:start}
+}
+
+@page{size:A4;margin:16mm 14mm 18mm}
+@media print{
+  html{color-scheme:light}
+  body{background:#FEFDFB!important;color:#191A18!important;font-size:12px;line-height:1.55}
+  .wrap{max-width:none;padding:0}
+  .skip,.skip-link,.nav,header nav,.btn{display:none!important}
+  header{border-bottom:1px solid #191A18;padding:0 0 8px}
+  .brand small{color:#525351!important}
+  .hero{padding:14mm 0 8mm}
+  .section,.dark,.inverse,.method,.cta,.quote{padding:9mm 0}
+  .dark,.inverse{break-inside:avoid;background:transparent!important;color:#191A18!important;
+    border-top:1px solid #191A18;border-bottom:1px solid #191A18}
+  .dark *,.inverse *{color:#191A18!important;background:transparent!important}
+  .dark .step,.dark .principle{border-color:#191A18!important}
+  .ledger{background:transparent!important;border-color:#191A18!important}
+  .hero-copy{grid-column:1/span 7!important}
+  .hero-aside{grid-column:9/span 4!important;margin-top:0!important}
+  .hero-ledger{grid-column:9/span 4!important}
+  .shead{break-after:avoid}
+  .shead h2{grid-column:1/span 4!important}
+  .shead p{grid-column:6/span 5!important}
+  .finding .no{grid-column:1/span 1!important}
+  .finding h3{grid-column:2/span 4!important}
+  .finding p{grid-column:6/span 5!important}
+  .finding .val{grid-column:11/span 2!important;text-align:right!important}
+  .method h2{grid-column:1/span 3!important}
+  .method .notes{grid-column:5/span 8!important}
+  .cta h2{grid-column:1/span 6!important}
+  .cta p{grid-column:1/span 5!important}
+  .cta .act{grid-column:9/span 4!important;text-align:right!important}
+  .work .no{grid-column:1/span 1!important}
+  .work a{grid-column:2/span 4!important}
+  .work p{grid-column:6/span 4!important}
+  .work .price{grid-column:10/span 3!important;text-align:right!important}
+  .steps,.facts,.cap-grid,.principles{grid-template-columns:repeat(3,1fr)!important}
+  .step,.fact,.cap,.principle{border-right:1px solid #191A18!important;border-bottom:0!important;padding:0 12px!important}
+  .step:last-child,.fact:last-child,.cap:last-child,.principle:last-child{border-right:0!important}
+  .project>*{grid-row:1!important}
+  .project.a .idx{grid-column:1/span 1!important}
+  .project.a .title{grid-column:2/span 6!important}
+  .project.a .meta{grid-column:9/span 4!important}
+  .project.b .title{grid-column:1/span 6!important}
+  .project.b .idx{grid-column:7/span 1!important;text-align:center!important}
+  .project.b .meta{grid-column:8/span 5!important}
+  .feature .no{grid-column:1/span 1!important}
+  .feature h3{grid-column:2/span 4!important}
+  .feature p{grid-column:6/span 5!important}
+  .feature .state{grid-column:11/span 2!important;text-align:right!important;margin-top:0!important}
+  .price h3{grid-column:1/span 3!important}
+  .price p{grid-column:4/span 5!important}
+  .price b{grid-column:9/span 2!important;text-align:right!important}
+  .price a{grid-column:11/span 2!important;text-align:right!important;justify-self:end!important}
+  .foot .a{grid-column:1/span 5!important}
+  .foot .b{grid-column:7/span 3!important}
+  .foot .c{grid-column:10/span 3!important;text-align:right!important}
+  .multiples{grid-template-columns:1fr 1fr!important}
+  h1{font-size:2.8em;line-height:1.2}
+  h2{font-size:1.8em}
+  h3{font-size:1.3em}
+  p,li{orphans:3;widows:3}
+  figure,table,tr,.work,.step,.finding,.project,.mcell,.principle{break-inside:avoid}
+  thead{display:table-header-group}
+  a{color:inherit!important;text-decoration:none}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:12px;color:#525351}
+  .viz-svg{max-width:100%!important;break-inside:avoid}
+  svg,.bar-fill{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .mcell{border-color:#525351!important}
+  footer{border-top:1px solid #191A18;padding-top:8mm}
+  .folio,.caption{color:#525351!important}
+  .folio{display:none!important}
 }
 </style></head>
 <body data-direction="product">

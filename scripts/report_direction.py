@@ -12,7 +12,7 @@ from string import Template
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-from art_direction import paper_ink, night_ink, apply_mode  # noqa: E402
+from art_direction import paper_ink, night_ink, apply_mode, print_css  # noqa: E402
 import dataviz as dv  # noqa: E402
 
 FONTS = {
@@ -216,7 +216,7 @@ def build_report(hexes, out=None, mode="light"):
                           desc="2024 61%；2025 74%；2026 82%；引擎自测。",
                           idp="rpt-trend")
     d.update(trend=trend)
-    d.update(css=CSS.substitute(**d),
+    d.update(css=CSS.substitute(**d) + print_css(paper_ink(hexes) if mode == "dark" else c),
              meta=",".join((c["paper"], c["paper2"], c["ink"], c["ink2"],
                             c["ink3"], c["accent"], c["dark"], c["on_dark"])))
     html = apply_mode(HTML.substitute(**d), mode, "report")

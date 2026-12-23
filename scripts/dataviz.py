@@ -17,7 +17,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-from art_direction import paper_ink  # noqa: E402
+from art_direction import paper_ink, print_css  # noqa: E402
 
 FONTS = {
     "serif": '"Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif',
@@ -286,7 +286,7 @@ def build_demo(out=None):
              .replace("$ink", c["ink"]).replace("$accent", c["accent"])
              .replace("$dark", c["dark"]).replace("$on_dark", c["on_dark"])
              .replace("$serif", FONTS["serif"]).replace("$sans", FONTS["sans"])
-             .replace("$mono", FONTS["mono"]))
+             .replace("$mono", FONTS["mono"]) + print_css(c))
     line = line_chart([61, 74, 82], ["2024", "2025", "2026"], width=980, height=300, ink=c["ink"],
                       muted=c["ink3"], accent=c["accent"], unit="%",
                       title="首轮过闸率趋势", desc="2024 61%，2025 74%，2026 82%；引擎自测。",
