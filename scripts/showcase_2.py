@@ -112,6 +112,7 @@ HTML = Template(r"""<!DOCTYPE html>
       <h2>品牌与编辑长文</h2>
       <p>7:5 hero、material ledger、作品列表、深色方法幕。纸与墨的默认关系，留给内容呼吸。</p>
       <a class="go" href="editorial-2026.html">打开 Editorial 2026 &rarr;</a>
+      <a class="go" href="editorial-night.html" style="margin-left:18px">夜读版 &rarr;</a>
     </div>
     <div class="preview">
       <p class="pk">Nightpine — Vol.04 / 2026</p>

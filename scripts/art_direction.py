@@ -56,6 +56,45 @@ def paper_ink(hexes):
     }
 
 
+def night_ink(hexes):
+    """夜读配对(0.59):同一色板派生深底角色;结论幕反转为浅纸色。
+    纸=深暖灰(L≈.185),墨=亮纸色;强调在深底上保持 ≥4.5:1。"""
+    pf = _pf()
+    ls = [(h, pf.oklch_from_hex(h)) for h in hexes]
+    light = max(ls, key=lambda x: x[1][0])
+    dark = min(ls, key=lambda x: x[1][0])
+    chrom = max(ls, key=lambda x: x[1][1])
+    Lp, Cp, Hp = light[1]
+    Ld, Cd, Hd = dark[1]
+    La, Ca, Ha = chrom[1]
+    paper = _fit(0.185, min(max(Cd * 0.45, 0.006), 0.020), Hd)
+    paper2 = _fit(0.225, min(max(Cd * 0.50, 0.008), 0.024), Hd)
+    ink = _fit(0.940, min(max(Cp * 0.30, 0.004), 0.012), Hp)
+    ink2 = _fit(0.800, min(max(Cp * 0.28, 0.004), 0.012), Hp)
+    ink3 = _fit(0.640, min(max(Cp * 0.25, 0.004), 0.010), Hp)
+    accent = _fit(0.74, min(Ca, 0.14), Ha)
+    for L in (0.74, 0.72, 0.70, 0.68, 0.66, 0.64, 0.62):
+        cand = _fit(L, min(Ca, 0.14), Ha)
+        accent = cand
+        if pf.contrast_ratio(cand, paper) >= 4.5:
+            break
+    # 反向幕:浅纸底 + 深墨字(夜读版的“结论幕”)
+    act_bg = _fit(0.930, min(max(Cp * 0.35, 0.004), 0.014), Hp)
+    act_fg = _fit(0.190, min(max(Cd * 0.40, 0.006), 0.018), Hd)
+    return {
+        "paper": paper, "paper2": paper2, "ink": ink, "ink2": ink2,
+        "ink3": ink3, "accent": accent, "dark": act_bg, "on_dark": act_fg,
+    }
+
+
+def apply_mode(html, mode, direction):
+    """显式模式页:color-scheme 与 data-mode 同时落地(不做自动跟随)。"""
+    if mode != "dark":
+        return html
+    html = html.replace("color-scheme:light", "color-scheme:dark")
+    return html.replace("<body", '<body data-mode="dark"', 1)
+
+
 CSS = Template(r"""
 *{box-sizing:border-box;margin:0}
 html{color-scheme:light;scroll-behavior:smooth}
@@ -226,8 +265,8 @@ HTML = Template(r"""<!DOCTYPE html>
 """)
 
 
-def build(hexes, out=None, brand="夜松工作室", brand_en="NIGHTPINE"):
-    c = paper_ink(hexes)
+def build(hexes, out=None, brand="夜松工作室", brand_en="NIGHTPINE", mode="light"):
+    c = night_ink(hexes) if mode == "dark" else paper_ink(hexes)
     works = [
         ("01", "胡桃砧板", "整木取形，边缘留 2mm 手倒角；日常可用，可进洗碗机上层。", "¥128 起 · 14 天"),
         ("02", "整木托盘", "一块板挖成，不拼缝；底面刻批次与木料产地。", "¥260 起 · 21 天"),
@@ -256,6 +295,7 @@ def build(hexes, out=None, brand="夜松工作室", brand_en="NIGHTPINE"):
         spec_wood="北美黑胡桃", spec_moisture="8–10%", spec_craft="榫卯 · 手工打磨",
         spec_lead="14–42 天", works=works_html,
         address="杭州 · 东信和创园 12 幢一层", phone="studio@nightpine.example")
+    html = apply_mode(html, mode, "editorial")
     if out:
         d = os.path.dirname(os.path.abspath(out))
         if d:

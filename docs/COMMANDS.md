@@ -145,7 +145,7 @@ options:
 ```
 usage: palette_forge.py direction [-h] --palette PALETTE [--brand BRAND]
                                   [--direction {editorial,gallery,product,report}]
-                                  [--out OUT]
+                                  [--mode {light,dark}] [--out OUT]
 
 options:
   -h, --help            show this help message and exit
@@ -153,6 +153,7 @@ options:
   --brand BRAND         品牌名(默认按方向)
   --direction {editorial,gallery,product,report}
                         Paper & Ink 方向
+  --mode {light,dark}   显式明/暗模式(dark=夜读配对)
   --out OUT             输出 HTML 路径
 ```
 

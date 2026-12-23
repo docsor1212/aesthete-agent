@@ -18,7 +18,7 @@ from string import Template
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-from art_direction import paper_ink  # noqa: E402
+from art_direction import paper_ink, night_ink, apply_mode  # noqa: E402
 
 COMMON = Template(r"""
 *{box-sizing:border-box;margin:0}
@@ -313,8 +313,8 @@ def _write(out, html):
     return html
 
 
-def build_gallery(hexes, out=None, brand="青苔设计事务所", brand_en="MOSSTYPE"):
-    c = paper_ink(hexes)
+def build_gallery(hexes, out=None, brand="青苔设计事务所", brand_en="MOSSTYPE", mode="light"):
+    c = night_ink(hexes) if mode == "dark" else paper_ink(hexes)
     projects = [
         ("01", "山止川行", "品牌识别 / 包装 / 网站", "为一家木作工坊重写命名、字标与包装；三个月交付。", "2026", "a"),
         ("02", "空白书店", "空间导视 / 编辑物", "1,200㎡ 书店的导视系统与季度选书刊；零多余背板。", "2025", "b"),
@@ -331,16 +331,16 @@ def build_gallery(hexes, out=None, brand="青苔设计事务所", brand_en="MOSS
     d = dict(c)
     d.update(FONTS)
     d.update(css=css, meta=_meta(c), brand=brand, brand_en=brand_en, projects=rows)
-    return _write(out, GALLERY_HTML.substitute(**d))
+    return _write(out, apply_mode(GALLERY_HTML.substitute(**d), mode, "gallery"))
 
 
-def build_product(hexes, out=None):
-    c = paper_ink(hexes)
+def build_product(hexes, out=None, mode="light"):
+    c = night_ink(hexes) if mode == "dark" else paper_ink(hexes)
     css = _css(c, PRODUCT)
     d = dict(c)
     d.update(FONTS)
     d.update(css=css, meta=_meta(c))
-    return _write(out, PRODUCT_HTML.substitute(**d))
+    return _write(out, apply_mode(PRODUCT_HTML.substitute(**d), mode, "product"))
 
 
 if __name__ == "__main__":
@@ -349,10 +349,11 @@ if __name__ == "__main__":
     ap.add_argument("--direction", choices=["gallery", "product"], required=True)
     ap.add_argument("--palette", required=True)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--mode", choices=["light", "dark"], default="light")
     a = ap.parse_args()
     hx = [h.strip().upper().lstrip("#") for h in a.palette.split(",") if h.strip()]
     if a.direction == "gallery":
-        build_gallery(hx, a.out)
+        build_gallery(hx, a.out, mode=a.mode)
     else:
-        build_product(hx, a.out)
+        build_product(hx, a.out, mode=a.mode)
     print("art_directions_more:", a.direction, "->", a.out or "(stdout)")

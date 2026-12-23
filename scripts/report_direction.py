@@ -12,7 +12,7 @@ from string import Template
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-from art_direction import paper_ink  # noqa: E402
+from art_direction import paper_ink, night_ink, apply_mode  # noqa: E402
 import dataviz as dv  # noqa: E402
 
 FONTS = {
@@ -206,8 +206,8 @@ HTML = Template(r"""<!DOCTYPE html>
 </body></html>""")
 
 
-def build_report(hexes, out=None):
-    c = paper_ink(hexes)
+def build_report(hexes, out=None, mode="light"):
+    c = night_ink(hexes) if mode == "dark" else paper_ink(hexes)
     d = dict(c)
     d.update(FONTS)
     trend = dv.line_chart([61, 74, 82], ["2024", "2025", "2026"],
@@ -219,7 +219,7 @@ def build_report(hexes, out=None):
     d.update(css=CSS.substitute(**d),
              meta=",".join((c["paper"], c["paper2"], c["ink"], c["ink2"],
                             c["ink3"], c["accent"], c["dark"], c["on_dark"])))
-    html = HTML.substitute(**d)
+    html = apply_mode(HTML.substitute(**d), mode, "report")
     if out:
         os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
         open(out, "w", encoding="utf-8", newline="\n").write(html)
