@@ -41,7 +41,7 @@ def paper_ink(hexes):
     paper2 = _fit(0.925, min(max(Cp * 0.45, 0.006), 0.018), Hp)
     ink = _fit(0.215, min(max(Cd * 0.35, 0.004), 0.016), Hd)
     ink2 = _fit(0.44, min(max(Cd * 0.35, 0.004), 0.014), Hd)
-    ink3 = _fit(0.60, min(max(Cd * 0.30, 0.004), 0.012), Hd)
+    ink3 = _fit(0.50, min(max(Cd * 0.30, 0.004), 0.012), Hd)
     accent = _fit(0.48, min(Ca, 0.16), Ha)
     for L in (0.48, 0.45, 0.42, 0.40, 0.38, 0.36):
         cand = _fit(L, min(Ca, 0.16), Ha)
@@ -173,6 +173,49 @@ PRINT_CSS = Template(r"""
 def print_css(c):
     """打印版式:永远用明色角色(夜读页打印到白纸也是深字)。"""
     return PRINT_CSS.substitute(**c)
+
+
+MOBILE_CSS = """
+.viz-m{display:none}
+@media (max-width:600px){
+  .wrap{padding:0 20px}
+  .nav{gap:16px}
+  .nav a{display:inline-flex;align-items:center;min-height:44px;padding:0}
+  .brand{display:inline-flex;flex-direction:column;justify-content:center;min-height:44px}
+  .hero-link,.talk a,.go{display:inline-flex;align-items:center;min-height:44px;padding-top:0;padding-bottom:0}
+  .btn{display:inline-flex;align-items:center;min-height:44px;padding-top:0;padding-bottom:0}
+  .hero{padding:40px 0 24px}
+  .section{padding:40px 0}
+  .shead{gap:8px;margin-bottom:24px}
+  .shead h2{font-size:28px}
+  .shead p{font-size:14px}
+  h1{font-size:clamp(34px,10.5vw,44px);line-height:1.15}
+  .finding{grid-template-columns:auto 1fr auto;gap:6px 10px}
+  .finding .no{grid-column:1!important;grid-row:1}
+  .finding h3{grid-column:2!important;grid-row:1}
+  .finding .val{grid-column:3!important;grid-row:1;font-size:22px;min-width:max-content;text-align:right}
+  .finding p{grid-column:2/4!important;grid-row:2}
+  .work{grid-template-columns:auto 1fr auto;gap:6px 10px}
+  .work .no{grid-column:1!important;grid-row:1}
+  .work a{grid-column:2!important;grid-row:1}
+  .work .price{grid-column:3!important;grid-row:1;white-space:nowrap;font-size:14px}
+  .work p{grid-column:2/4!important;grid-row:2}
+  .spec table{table-layout:fixed;width:100%}
+  .spec th,.spec td{white-space:normal;word-break:break-word}
+  .spec th{width:6.5em}
+  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{min-width:0}
+  .bar-row{grid-template-columns:4.4em 1fr 3.6em;gap:10px}
+  .caption{max-inline-size:none}
+  .cta .act{text-align:left;margin-top:12px}
+  .viz-d{display:none!important}
+  .viz-m{display:block}
+}
+"""
+
+
+def mobile_css():
+    return MOBILE_CSS
 
 
 CSS = Template(r"""
@@ -363,7 +406,7 @@ def build(hexes, out=None, brand="夜松工作室", brand_en="NIGHTPINE", mode="
         ink3=c["ink3"], accent=c["accent"], dark=c["dark"], on_dark=c["on_dark"],
         serif='"Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif',
         sans='"PingFang SC","Noto Sans CJK SC","Noto Sans SC","Microsoft YaHei","Source Han Sans SC","Segoe UI",sans-serif',
-        mono='"SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace') + print_css(paper_ink(hexes) if mode == "dark" else c)
+        mono='"SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace') + print_css(paper_ink(hexes) if mode == "dark" else c) + mobile_css()
     meta = ",".join((c["paper"], c["paper2"], c["ink"], c["ink2"], c["ink3"],
                      c["accent"], c["dark"], c["on_dark"]))
     html = HTML.substitute(

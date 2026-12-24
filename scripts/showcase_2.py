@@ -79,6 +79,16 @@ footer{border-top:1px solid var(--line);padding:30px 0;font-size:12px;line-heigh
   .sgrid{grid-template-columns:1fr}
   .foot .a,.foot .b,.foot .c{grid-column:1/-1;text-align:left}
 }
+@media (max-width:600px){
+  .wrap{padding:0 20px}
+  .nav{gap:14px}
+  .nav a{display:inline-flex;align-items:center;min-height:44px;padding:0}
+  .brand{display:inline-flex;flex-direction:column;justify-content:center;min-height:44px}
+  .go{display:inline-flex;align-items:center;min-height:44px;margin-top:16px;padding:0}
+  h1{font-size:clamp(34px,10.5vw,44px);line-height:1.15}
+  .dir{padding:32px 0}
+  .preview{padding:20px}
+}
 .folio{font:400 12px/1 $mono;letter-spacing:.12em;color:#$ink3;font-variant-numeric:oldstyle-nums}
 .caption{font-size:12px;line-height:1.6;color:#$ink2;max-inline-size:26em}
 

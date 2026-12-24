@@ -12,7 +12,7 @@ from string import Template
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-from art_direction import paper_ink, night_ink, apply_mode, print_css  # noqa: E402
+from art_direction import paper_ink, night_ink, apply_mode, print_css, mobile_css  # noqa: E402
 import dataviz as dv  # noqa: E402
 
 FONTS = {
@@ -40,7 +40,7 @@ a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
 :focus-visible{outline:2px solid #$accent;outline-offset:3px}
 header{border-bottom:1px solid var(--line);padding:22px 0}
 .hbar{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap}
-.brand{font:600 19px/1 $serif;letter-spacing:.02em;color:#$ink;text-decoration:none}
+.brand{font:600 20px/1 $serif;letter-spacing:.02em;color:#$ink;text-decoration:none}
 .brand small{display:block;margin-top:6px;font:400 12px/1 $mono;letter-spacing:.14em;color:#$ink3}
 .nav{display:flex;gap:26px;font:400 13px/1 $sans;letter-spacing:.04em;color:#$ink2}
 .nav a{text-decoration:none;border-bottom:1px solid transparent;padding-bottom:3px;transition:border-color 150ms ease}
@@ -135,8 +135,8 @@ HTML = Template(r"""<!DOCTYPE html>
   <div class="hero-copy">
     <p class="kicker">Annual report / 2026</p>
     <h1>设计仍然<br>可以被验收。</h1>
-    <p class="deck">119 板实证库、四道机械闸、342 项回归；把“高级感”拆成可复算的比例、字阶与材质。</p>
-    <div class="meta"><span>119 palettes</span><span>342 tests</span><span>12 cities</span><span>0 network</span></div>
+    <p class="deck">119 板实证库、四道机械闸、361 项回归；把“高级感”拆成可复算的比例、字阶与材质。</p>
+    <div class="meta"><span>119 palettes</span><span>361 tests</span><span>12 cities</span><span>0 network</span></div>
   </div>
   <aside class="hero-aside">
     <div class="ledger">
@@ -155,7 +155,7 @@ HTML = Template(r"""<!DOCTYPE html>
 </div></section>
 
 <section class="section" id="data"><div class="wrap">
-  <div class="shead"><h2>数据</h2><p>引擎自测，2024—2026；样本为 119 板 × 四道闸 × 342 项回归。</p></div>
+  <div class="shead"><h2>数据</h2><p>引擎自测，2024—2026；样本为 119 板 × 四道闸 × 361 项回归。</p></div>
   <div class="table-wrap">
     <table>
       <thead><tr><th>指标</th><th class="num">2024</th><th class="num">2025</th><th class="num">2026</th><th class="num">Δ</th></tr></thead>
@@ -163,8 +163,8 @@ HTML = Template(r"""<!DOCTYPE html>
         <tr><td>首轮过闸率</td><td class="num">61%</td><td class="num">74%</td><td class="num">82%</td><td class="num">+8</td></tr>
         <tr><td>强调色面积</td><td class="num">9.8%</td><td class="num">7.1%</td><td class="num">5.2%</td><td class="num">−1.9</td></tr>
         <tr><td>正文行长</td><td class="num">72ch</td><td class="num">38em</td><td class="num">34em</td><td class="num">−4</td></tr>
-        <tr><td>字号档位</td><td class="num">14</td><td class="num">11</td><td class="num">8</td><td class="num">−3</td></tr>
-        <tr class="total"><td>回归测试</td><td class="num">96</td><td class="num">214</td><td class="num">342</td><td class="num">+128</td></tr>
+        <tr><td>字号档位</td><td class="num">18</td><td class="num">15</td><td class="num">12</td><td class="num">−3</td></tr>
+        <tr class="total"><td>回归测试</td><td class="num">96</td><td class="num">214</td><td class="num">361</td><td class="num">+147</td></tr>
       </tbody>
     </table>
   </div>
@@ -174,7 +174,7 @@ HTML = Template(r"""<!DOCTYPE html>
     <div class="bar-row"><span>2026</span><span class="bar-track"><span class="bar-fill acc" style="width:82%"></span></span><b>82%</b></div>
   </div>
   <p class="caption" style="margin-top:14px">图 01 — 首轮过闸率；2026 为当前引擎自测，非用户调研。</p>
-  <figure class="viz" data-viz="line">$trend
+  <figure class="viz" data-viz="line"><span class="viz-d">$trend</span><span class="viz-m">$trend_m</span>
   <figcaption class="caption" style="margin-top:10px">图 02 — 同一组数据的趋势读法；纵轴不从零起，已标注刻度。</figcaption></figure>
 </div></section>
 
@@ -191,7 +191,7 @@ HTML = Template(r"""<!DOCTYPE html>
 <section class="method" id="method"><div class="wrap grid">
   <h2>方法</h2>
   <div class="notes">
-    <p><b>样本</b> 119 板实证库 × 四道机械闸（对比度/色盲/slop/字号）；2026 回归 342 项。</p>
+    <p><b>样本</b> 119 板实证库 × 四道机械闸（对比度/色盲/slop/字号）；2026 回归 361 项。</p>
     <p><b>口径</b> 过闸率=四闸全过且 lint 0 P0/P1；强调面积=渲染实测 areaRatio；行长=正文字符/汉字数换算。</p>
     <p><b>限制</b> 自测数据，不含真实用户阅读实验；品牌样本以公开站点结构观察为主。</p>
     <p><a href="editorial-2026.html">Editorial</a> · <a href="gallery-2026.html">Gallery</a> · <a href="product-2026.html">Product</a> · <a href="dataviz-2026.html">Dataviz</a> · <a href="showcase.html">Showcase</a></p>
@@ -215,8 +215,13 @@ def build_report(hexes, out=None, mode="light"):
                           accent=c["accent"], unit="%", title="首轮过闸率趋势",
                           desc="2024 61%；2025 74%；2026 82%；引擎自测。",
                           idp="rpt-trend")
-    d.update(trend=trend)
-    d.update(css=CSS.substitute(**d) + print_css(paper_ink(hexes) if mode == "dark" else c),
+    trend_m = dv.line_chart([61, 74, 82], ["2024", "2025", "2026"],
+                            width=342, height=240, ink=c["ink"], muted=c["ink3"],
+                            accent=c["accent"], unit="%", title="首轮过闸率趋势",
+                            desc="2024 61%；2025 74%；2026 82%；引擎自测。",
+                            idp="rpt-trend-m")
+    d.update(trend=trend, trend_m=trend_m)
+    d.update(css=CSS.substitute(**d) + print_css(paper_ink(hexes) if mode == "dark" else c) + mobile_css(),
              meta=",".join((c["paper"], c["paper2"], c["ink"], c["ink2"],
                             c["ink3"], c["accent"], c["dark"], c["on_dark"])))
     html = apply_mode(HTML.substitute(**d), mode, "report")

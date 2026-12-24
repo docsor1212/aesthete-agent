@@ -17,7 +17,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-from art_direction import paper_ink, print_css  # noqa: E402
+from art_direction import paper_ink, print_css, mobile_css  # noqa: E402
 
 FONTS = {
     "serif": '"Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun","LXGW WenKai","AR PL UKai CN",Georgia,serif',
@@ -100,13 +100,13 @@ def _axes(g, labels, width, height, ink, muted, unit, idp):
         out.append(f'<line x1="{g["x0"]:.1f}" y1="{y:.1f}" x2="{g["x1"]:.1f}" y2="{y:.1f}" '
                    f'stroke="{ink}" stroke-opacity=".14"/>')
         out.append(f'<text x="{g["x0"] - 10:.1f}" y="{y + 3.5:.1f}" text-anchor="end" '
-                   f'fill="{muted}" font-size="11.5" font-family="SF Mono,Consolas,monospace">'
+                   f'fill="{muted}" font-size="12" font-family="SF Mono,Consolas,monospace">'
                    f'{_fmt(t, unit)}</text>')
     idx = [0, len(labels) - 1] if len(labels) > 3 else list(range(len(labels)))
     for i in idx:
         anchor = "start" if i == 0 else ("end" if i == len(labels) - 1 else "middle")
         out.append(f'<text x="{g["xs"][i]:.1f}" y="{height - 8:.1f}" text-anchor="{anchor}" '
-                   f'fill="{muted}" font-size="11.5" font-family="SF Mono,Consolas,monospace">'
+                   f'fill="{muted}" font-size="12" font-family="SF Mono,Consolas,monospace">'
                    f'{_esc(labels[i])}</text>')
     return "".join(out)
 
@@ -286,23 +286,32 @@ def build_demo(out=None):
              .replace("$ink", c["ink"]).replace("$accent", c["accent"])
              .replace("$dark", c["dark"]).replace("$on_dark", c["on_dark"])
              .replace("$serif", FONTS["serif"]).replace("$sans", FONTS["sans"])
-             .replace("$mono", FONTS["mono"]) + print_css(c))
+             .replace("$mono", FONTS["mono"]) + print_css(c) + mobile_css())
     line = line_chart([61, 74, 82], ["2024", "2025", "2026"], width=980, height=300, ink=c["ink"],
                       muted=c["ink3"], accent=c["accent"], unit="%",
                       title="首轮过闸率趋势", desc="2024 61%，2025 74%，2026 82%；引擎自测。",
                       idp="dv-line")
-    area = area_chart([24, 48, 72, 96, 214, 342],
+    line_m = line_chart([61, 74, 82], ["2024", "2025", "2026"], width=342, height=250,
+                        ink=c["ink"], muted=c["ink3"], accent=c["accent"], unit="%",
+                        title="首轮过闸率趋势", desc="2024 61%，2025 74%，2026 82%；引擎自测。",
+                        idp="dv-line-m")
+    area = area_chart([24, 48, 72, 96, 214, 361],
                       ["2021", "2022", "2023", "2024", "2025", "2026"],
                       width=980, height=300,
                       ink=c["ink"], muted=c["ink3"], accent=c["accent"],
-                      title="回归测试累计", desc="2021 24；2022 48；2023 72；2024 96；2025 214；2026 342。",
+                      title="回归测试累计", desc="2021 24；2022 48；2023 72；2024 96；2025 214；2026 361。",
                       idp="dv-area")
+    area_m = area_chart([24, 48, 72, 96, 214, 361],
+                        ["2021", "2022", "2023", "2024", "2025", "2026"],
+                        width=342, height=250, ink=c["ink"], muted=c["ink3"], accent=c["accent"],
+                        title="回归测试累计", desc="2021 24；2022 48；2023 72；2024 96；2025 214；2026 361。",
+                        idp="dv-area-m")
     # 六点是 2021-2026;标签与数据一一对应
     sparks = [
         ("首轮过闸率", "82%", "+8pp", [61, 74, 82], "dv-s1"),
         ("强调面积", "5.2%", "−1.9pp", [9.8, 7.1, 5.2], "dv-s2"),
         ("正文行长", "34em", "−4em", [72, 38, 34], "dv-s3"),
-        ("回归测试", "342", "+128", [96, 214, 342], "dv-s4"),
+        ("回归测试", "361", "+147", [96, 214, 361], "dv-s4"),
     ]
     cells = []
     for lab, val, delta, vals, idp in sparks:
@@ -340,14 +349,14 @@ def build_demo(out=None):
 
 <section class="section" id="line"><div class="wrap">
   <div class="shead"><h2>折线</h2><p>看方向，不看角度。末端直接写值；不设图例，只留横刻度。</p></div>
-  <figure data-viz="line">{line}
+  <figure data-viz="line"><span class="viz-d">{line}</span><span class="viz-m">{line_m}</span>
     <figcaption class="caption">图 01 — 首轮过闸率，2024—2026；纵轴不从零起，已明确标注。</figcaption>
   </figure>
 </div></section>
 
 <section class="section" id="area"><div class="wrap">
   <div class="shead"><h2>面积</h2><p>面积只用来表达累积量；填充是墨的 7%，强调仍只给末端一点。</p></div>
-  <figure data-viz="area">{area}
+  <figure data-viz="area"><span class="viz-d">{area}</span><span class="viz-m">{area_m}</span>
     <figcaption class="caption">图 02 — 回归测试累计，2021—2026；样本为引擎自测。</figcaption>
   </figure>
 </div></section>
@@ -376,7 +385,7 @@ def build_demo(out=None):
     <table><thead><tr><th>年份</th><th class="num">过闸率</th><th class="num">回归测试</th></tr></thead>
     <tbody><tr><td>2024</td><td class="num">61%</td><td class="num">96</td></tr>
     <tr><td>2025</td><td class="num">74%</td><td class="num">214</td></tr>
-    <tr><td>2026</td><td class="num">82%</td><td class="num">342</td></tr></tbody></table>
+    <tr><td>2026</td><td class="num">82%</td><td class="num">361</td></tr></tbody></table>
     <p style="margin-top:14px"><a href="report-2026.html">Report 2026</a> · <a href="showcase.html">Showcase</a></p>
   </div>
 </div></section>
