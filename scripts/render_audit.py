@@ -73,7 +73,8 @@ JS = r"""
       textEls++;
     }
     const br = parseFloat(cs.borderTopLeftRadius) || 0;
-    if (br > 2.5) radii.push({tag:e.tagName, cls:(""+e.className).slice(0,40), r:+br.toFixed(1)});
+    const round = br >= Math.min(r.width, r.height) / 2 - 1;
+    if (br > 2.5 && !round) radii.push({tag:e.tagName, cls:(""+e.className).slice(0,40), r:+br.toFixed(1)});
     if (cs.boxShadow && cs.boxShadow !== "none") shadows.push({tag:e.tagName, cls:(""+e.className).slice(0,40)});
     if (/gradient/i.test(cs.backgroundImage || "")) grads.push({tag:e.tagName, cls:(""+e.className).slice(0,40)});
     for (const v of [cs.marginTop,cs.marginRight,cs.marginBottom,cs.marginLeft,
