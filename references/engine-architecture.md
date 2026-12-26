@@ -57,7 +57,7 @@ python engine/manifest.py --check   # CI/发版前复算,失败退出 1
 
 - 0.63(进行中):世界注册表 + 需求排序 + 多样性闸 + 六页 manifest + 渲染复现闸(已建,375 tests)。
 - 0.64:素材管线(检索/裁切/取色/署名)已建——PD/CC0 版权门、确定性焦点裁切、主色+OKLCH 强调取色、统一署名、`--verify` 素材校验;manifest 逐图带 credit/license。
-- 0.65:版式原语库 + 组件库 + 渲染器(manifest → 页面,不再手写 HTML)。
+- 0.65:版式原语 + 组件库 + 渲染器已建——`engine/kit.py`(hero/plates/table/essay/form/kpi/swatches)+ `engine/render.py`(`aesthete.doc/1` → 页面,确定性字节);样张 `docs/demo/engine-nocturne.html` 桌面/手机 L1 PASS。
 - 0.66:概念卡(每 brief 3 个候选)+ 惊艳闸。
 - 0.67:L2 语义视觉 diff;0.68:L3 成对竞技场 + 用户校准;0.69:补 6 个计划世界;0.70:CLI + golden tests + 发布。
 
