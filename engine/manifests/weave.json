@@ -80,42 +80,54 @@
       "alt": "仿丝织纹残片",
       "width": "1391",
       "height": "1400",
-      "exists": true
+      "exists": true,
+      "credit": "Fragment with a Simulated Silk Textile Pattern, ca. 1450–1550. Linen warp, wool wefts. The Metropolitan Museum of Art, Public Domain.",
+      "license": "Public Domain"
     },
     {
       "src": "assets/textile/1.jpg",
       "alt": "仿丝织纹挂帷 — Hanging with a Simulated Silk Textile Pattern",
       "width": "1000",
       "height": "1000",
-      "exists": true
+      "exists": true,
+      "credit": "Hanging with a Simulated Silk Textile Pattern, ca. 1475–1520. Linen warp;  wool and bast fiber wefts. The Metropolitan Museum of Art, Public Domain.",
+      "license": "Public Domain"
     },
     {
       "src": "assets/textile/2.jpg",
       "alt": "仿丝织纹残片 — Fragment with a Simulated Silk Textile Pattern",
       "width": "1000",
       "height": "1000",
-      "exists": true
+      "exists": true,
+      "credit": "Fragment with a Simulated Silk Textile Pattern, ca. 1450–1550. Linen warp, wool wefts. The Metropolitan Museum of Art, Public Domain.",
+      "license": "Public Domain"
     },
     {
       "src": "assets/textile/3.jpg",
       "alt": "织物纹样样本册 — Textile Pattern Sample Book",
       "width": "1000",
       "height": "1000",
-      "exists": true
+      "exists": true,
+      "credit": "Textile Pattern Sample Book, mid-19th century. Album of twenty-five textile samples; various textile dyeing techniques. The Metropolitan Museum of Art, Public Domain.",
+      "license": "Public Domain"
     },
     {
       "src": "assets/textile/4.jpg",
       "alt": "几何纹样设计稿 — Design for a Geometric Pattern",
       "width": "1000",
       "height": "1000",
-      "exists": true
+      "exists": true,
+      "credit": "Liubov Popova. Design for a Geometric Pattern (likely for textile), 1923–24. Watercolor and gouache, pen and ink over a graphite underdrawing. The Metropolitan Museum of Art, Public Domain.",
+      "license": "Public Domain"
     },
     {
       "src": "assets/textile/5.jpg",
       "alt": "菱格纹织物 — Textile with Diaper Pattern",
       "width": "1000",
       "height": "1000",
-      "exists": true
+      "exists": true,
+      "credit": "Textile with Diaper Pattern, 6th–9th century. Silk. The Metropolitan Museum of Art, Public Domain.",
+      "license": "Public Domain"
     }
   ],
   "credit": "WEAVE / 织造档案 · 2026图像：The Metropolitan Museum of Art, Open Access（公有领域）演示内容"

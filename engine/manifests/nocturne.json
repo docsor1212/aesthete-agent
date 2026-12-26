@@ -88,49 +88,63 @@
       "alt": "北斋《冬之海滨村》",
       "width": "1200",
       "height": "763",
-      "exists": true
+      "exists": true,
+      "credit": "",
+      "license": ""
     },
     {
       "src": "assets/hokusai/seaside.jpg",
       "alt": "冬之海滨村 — Seaside Village in Winter",
       "width": "250",
       "height": "320",
-      "exists": true
+      "exists": true,
+      "credit": "",
+      "license": ""
     },
     {
       "src": "assets/hokusai/bird.jpg",
       "alt": "迦陵频伽 — Mystical Bird (Karyōbinga)",
       "width": "250",
       "height": "320",
-      "exists": true
+      "exists": true,
+      "credit": "",
+      "license": ""
     },
     {
       "src": "assets/hokusai/hero.jpg",
       "alt": "花篮与竹帘 — Basket of Flowers with Bamboo Blind",
       "width": "250",
       "height": "320",
-      "exists": true
+      "exists": true,
+      "credit": "",
+      "license": ""
     },
     {
       "src": "assets/hokusai/stilllife.jpg",
       "alt": "静物：樱花、望远镜与香鱼 — Still Life with Cherry Blossoms",
       "width": "250",
       "height": "320",
-      "exists": true
+      "exists": true,
+      "credit": "",
+      "license": ""
     },
     {
       "src": "assets/hokusai/album.jpg",
       "alt": "北斋与门人画帖 — Album of Sketches",
       "width": "250",
       "height": "320",
-      "exists": true
+      "exists": true,
+      "credit": "",
+      "license": ""
     },
     {
       "src": "assets/hokusai/bird.jpg",
       "alt": "北斋《迦陵频伽》",
       "width": "1014",
       "height": "1200",
-      "exists": true
+      "exists": true,
+      "credit": "",
+      "license": ""
     }
   ],
   "credit": "纸间美术馆 / NOCTURNE · 2026–27图像：The Metropolitan Museum of Art, Open Access（公有领域）演示内容"

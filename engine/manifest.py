@@ -28,6 +28,7 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 from engine.worlds import WORLDS  # noqa: E402
+from engine import assets as assets_mod  # noqa: E402
 
 SCHEMA = "aesthete.manifest/1"
 OUT_DIR = os.path.join(HERE, "manifests")
@@ -74,6 +75,21 @@ def render(key):
     return mod.build(None)
 
 
+def _asset_credit(src):
+    """assets/<dir>/<file> → (署名行, 许可);没有 meta 时返回空。"""
+    parts = src.split("/")
+    if len(parts) < 3 or parts[0] != "assets":
+        return "", ""
+    meta = os.path.join(ROOT, "docs", "demo", "assets", parts[1], "meta.json")
+    if not os.path.exists(meta):
+        return "", ""
+    for m in assets_mod.load_meta(meta):
+        if m.get("file") == parts[-1]:
+            a = assets_mod.palette_from_meta(m)
+            return assets_mod.credit_line(a), a.license
+    return "", ""
+
+
 def _extract(html, key):
     world = WORLDS[key]
     meta = re.search(r'<meta name="aesthete-palette" content="([^"]+)"', html)
@@ -109,6 +125,8 @@ def _extract(html, key):
             "width": _attr(tag, "width"),
             "height": _attr(tag, "height"),
             "exists": os.path.exists(os.path.join(ROOT, "docs", "demo", src)),
+            "credit": _asset_credit(src)[0],
+            "license": _asset_credit(src)[1],
         })
 
     footer = re.search(r"<footer[^>]*>(.*?)</footer>", html, re.S)
@@ -199,6 +217,8 @@ def check(verbose=False):
         for a in m["assets"]:
             if not a["exists"]:
                 errs.append(f"{key}: 素材缺失 {a['src']}")
+            if a.get("license") and not assets_mod.license_ok(a["license"]):
+                errs.append(f"{key}: 素材许可不合规 {a['src']} ({a['license']})")
         if world.hero in ("image", "plate") and m["content"]["images"] < 3:
             errs.append(f"{key}: 主视觉世界图片不足 3")
         if verbose:

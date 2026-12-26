@@ -19,7 +19,7 @@
 
 1. **Brief**:goal / content / tone / density / hero / avoid → `engine/brief.py` 排序出 ≥3 个候选世界,且强制不同架构。
 2. **Concept**:每个候选世界出一张概念卡(色彩世界 + 主视觉方向 + 版式骨架 + 一句话主张),用户选一个。
-3. **Asset**:公有领域检索(Met/Wikimedia)、用户素材、可选生成;统一裁切、焦点、比例、署名;从图像提取主色。
+3. **Asset**:公有领域检索(Met/Wikimedia)、用户素材、可选生成;统一裁切、焦点、比例、署名;从图像提取主色。**已建(0.64)**:`engine/assets.py` PD/CC0 门 + `crop_box` + `palette_from_image` + `credit_line` + `verify_assets`。
 4. **Palette**:119 板实证库 + 图像派生色 + 色彩架构;角色化后跑对比度/面积/色盲/禁渐变。
 5. **Type**:字体语气 + 字阶 + 行长 + 数字/标点规则 + CJK 回退栈。
 6. **Layout**:版式原语拼装(不是模板),响应式规则由原语自带。
@@ -56,7 +56,7 @@ python engine/manifest.py --check   # CI/发版前复算,失败退出 1
 ## 路线
 
 - 0.63(进行中):世界注册表 + 需求排序 + 多样性闸 + 六页 manifest + 渲染复现闸(已建,375 tests)。
-- 0.64:素材管线(检索/裁切/取色/署名)+ 色彩架构落地。
+- 0.64:素材管线(检索/裁切/取色/署名)已建——PD/CC0 版权门、确定性焦点裁切、主色+OKLCH 强调取色、统一署名、`--verify` 素材校验;manifest 逐图带 credit/license。
 - 0.65:版式原语库 + 组件库 + 渲染器(manifest → 页面,不再手写 HTML)。
 - 0.66:概念卡(每 brief 3 个候选)+ 惊艳闸。
 - 0.67:L2 语义视觉 diff;0.68:L3 成对竞技场 + 用户校准;0.69:补 6 个计划世界;0.70:CLI + golden tests + 发布。

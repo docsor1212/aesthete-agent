@@ -73,42 +73,54 @@
       "alt": "嘉兰（攀援百合）",
       "width": "1082",
       "height": "1400",
-      "exists": true
+      "exists": true,
+      "credit": "Pierre Joseph Redouté. Gloriosa Superba (Climbing Lily), ca. 1810. Watercolor and gilt on vellum. The Metropolitan Museum of Art, Public Domain.",
+      "license": "Public Domain"
     },
     {
       "src": "assets/botanical/1.jpg",
       "alt": "珍珠梅（蒂罗尔） — Spiraea aruncus",
       "width": "1000",
       "height": "1400",
-      "exists": true
+      "exists": true,
+      "credit": "Anna Atkins. Spiraea aruncus (Tyrol), 1851–54. Cyanotype. The Metropolitan Museum of Art, Public Domain.",
+      "license": "Public Domain"
     },
     {
       "src": "assets/botanical/2.jpg",
       "alt": "嘉兰（攀援百合） — Gloriosa superba",
       "width": "1000",
       "height": "1400",
-      "exists": true
+      "exists": true,
+      "credit": "Pierre Joseph Redouté. Gloriosa Superba (Climbing Lily), ca. 1810. Watercolor and gilt on vellum. The Metropolitan Museum of Art, Public Domain.",
+      "license": "Public Domain"
     },
     {
       "src": "assets/botanical/3.jpg",
       "alt": "花束 — A Bouquet of Flowers",
       "width": "1000",
       "height": "1400",
-      "exists": true
+      "exists": true,
+      "credit": "Clara Peeters. A Bouquet of Flowers, ca. 1612. Oil on wood. The Metropolitan Museum of Art, Public Domain.",
+      "license": "Public Domain"
     },
     {
       "src": "assets/botanical/4.jpg",
       "alt": "百合图谱 — Botanical plate with spray of lilies",
       "width": "1000",
       "height": "1400",
-      "exists": true
+      "exists": true,
+      "credit": "Chelsea Porcelain Manufactory. Botanical plate with spray of lilies, ca. 1755. Soft-paste porcelain with enamel decoration. The Metropolitan Museum of Art, Public Domain.",
+      "license": "Public Domain"
     },
     {
       "src": "assets/botanical/5.jpg",
       "alt": "欧石楠 — Erica fulgida",
       "width": "1000",
       "height": "1400",
-      "exists": true
+      "exists": true,
+      "credit": "Pierre Joseph Redouté. Erica Fulgida, 1813. Watercolor and graphite on vellum. The Metropolitan Museum of Art, Public Domain.",
+      "license": "Public Domain"
     }
   ],
   "credit": "HERBARIUM / 植物档案 · 纸间图像：The Metropolitan Museum of Art, Open Access（公有领域）演示内容"
