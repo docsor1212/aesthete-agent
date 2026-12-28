@@ -60,7 +60,7 @@ python engine/manifest.py --check   # CI/发版前复算,失败退出 1
 - 0.65:版式原语 + 组件库 + 渲染器已建——`engine/kit.py`(hero/plates/table/essay/form/kpi/swatches)+ `engine/render.py`(`aesthete.doc/1` → 页面,确定性字节);样张 `docs/demo/engine-nocturne.html` 桌面/手机 L1 PASS。
 - 0.66:概念卡 + 惊艳闸已建——`engine/concept.py`(brief→≥3 卡,架构去重)+ `engine/wow.py`(主视觉/签名交互/密度/模块四闸);对比板 `docs/demo/concepts.html` 桌面/手机 L1 PASS。
 - 0.67:L2 语义视觉 diff 已建——`scripts/visual_diff.py` 区块色差+边缘能量、区域分类(整页/配色/字形密度/版式)、尺寸变化单列;真实页面实测:换 accent=minor,删整节=major。
-- 0.68:L3 成对竞技场 + 用户校准(待建)。
+- 0.68:L3 成对竞技场 + 用户校准已建——`engine/arena.py` 盲序 A/B、Elo(1200/K32)、多评委投票、一致率;JSON 库可版本化。
 - 0.69:补 6 个计划世界(待建)。
 - 0.70:CLI + golden tests + 发布(待建)。
 
