@@ -61,7 +61,7 @@ python engine/manifest.py --check   # CI/发版前复算,失败退出 1
 - 0.67:L2 语义视觉 diff 已建——`scripts/visual_diff.py` 区块色差+边缘能量、区域分类(整页/配色/字形密度/版式)、尺寸变化单列;真实页面实测:换 accent=minor,删整节=major。
 - 0.68:L3 成对竞技场 + 用户校准已建——`engine/arena.py` 盲序 A/B、Elo(1200/K32)、多评委投票、一致率;JSON 库可版本化。
 - 0.69:六个新世界已建——cinematic/product/longform/brandbook/docs/event,各一张成品页(w-*.html,1440+390 L1 PASS)+内容模型 JSON;manifest 扩到 12 世界。
-- 0.70:CLI + golden tests + 发布(待建)。
+- 0.70:CLI + golden 已建——`engine/cli.py` 七子命令 + `tests/golden/pages.sha`(12 页字节锁)。0.63–0.70 弧线完成:注册表/概念卡/素材/渲染器/概念板/L1-L3/manifest/golden 全链。
 
 ## 硬规则
 
