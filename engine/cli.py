@@ -123,6 +123,13 @@ def _cmd_arena(a):
     return 0
 
 
+def _cmd_repair(a):
+    from engine import repair
+    r = repair.repair(a.page, a.apply, a.width, a.height, a.accent)
+    print(json.dumps(r, ensure_ascii=False, indent=1))
+    return 0 if r["after"]["p1"] == 0 else 1
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="aesthete", description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -154,6 +161,14 @@ def main(argv=None):
     m.add_argument("--check", action="store_true")
     m.add_argument("--json", action="store_true")
     m.set_defaults(fn=_cmd_manifest)
+
+    rp = sub.add_parser("repair")
+    rp.add_argument("page")
+    rp.add_argument("--apply", action="store_true")
+    rp.add_argument("--width", type=int, default=1440)
+    rp.add_argument("--height", type=int, default=900)
+    rp.add_argument("--accent")
+    rp.set_defaults(fn=_cmd_repair)
 
     d = sub.add_parser("diff")
     d.add_argument("baseline")
