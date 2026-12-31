@@ -130,9 +130,34 @@ def _cmd_repair(a):
     return 0 if r["after"]["p1"] == 0 else 1
 
 
+def _cmd_scaffold(a):
+    from engine import scaffold as sc, render as r, wow as w
+    with open(a.brief, encoding="utf-8") as f:
+        brief = json.load(f)
+    doc = sc.scaffold(brief, a.world)
+    if a.out:
+        os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
+        with open(a.out, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(doc, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+    errs = r.validate(doc)
+    ww = w.check(doc)
+    issues = sc.copy_audit(doc)
+    print(json.dumps({"world": a.world, "valid": not errs, "wow": ww,
+                      "copy_issues": issues, "out": a.out}, ensure_ascii=False, indent=1))
+    p1 = [x for x in issues if x["sev"] == "P1"]
+    return 0 if not errs and ww["pass"] and not p1 else 1
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="aesthete", description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
+
+    sf = sub.add_parser("scaffold")
+    sf.add_argument("--brief", required=True)
+    sf.add_argument("--world", required=True)
+    sf.add_argument("--out")
+    sf.set_defaults(fn=_cmd_scaffold)
 
     c = sub.add_parser("cards")
     c.add_argument("--brief", required=True)

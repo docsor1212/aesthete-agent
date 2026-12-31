@@ -1,5 +1,5 @@
 ---
-version: 0.74.0
+version: 0.75.0
 name: aesthete-agent
 description: Color palette generation, frontend aesthetics, UI color schemes — mechanically validated color output for UI/HTML, SVG slides, video covers, charts and posters. An 119-palette evidence library matched by register, OKLCH harmony generation, luminance ramps and image extraction; 60-30-10 role mapping with semantic colors; a 5-dimension scorecard plus WCAG contrast, color-blind simulation and AI-slop detection as four mechanical gates; card and six-scene visualizer previews; a preference-learning profile that evolves with every verdict. Named theme packs, full contrast matrices, CB-safe data-viz palettes, five-lens critique reports, and APCA (WCAG 3 draft) perceptual contrast included. Pure stdlib, offline. Skip when pure text layout, translation or polishing, copywriting, or any task unrelated to color and frontend aesthetics. Trigger words — color palette, color scheme, palette generation, frontend aesthetics, UI color, design aesthetics, hex, contrast, WCAG, color blind, visual taste, aesthete-agent.
 ---
@@ -98,6 +98,7 @@ Principle: **defaults are the product** — these ship as engine output, don't h
 | Visual world engine | `references/engine-architecture.md` — world registry (12 built, all with reproducible pages), brief ranking, diversity gate, manifest replay gate; a new world must differ in palette, layout and type | Hand-written pages are transitional; every shipped page must be reproducible from source | engine-architecture.md |
 | Asset pipeline | `references/asset-pipeline.md` — `engine/assets.py`: PD/CC0 license gate, focus crop, dominant/accent palette, normalized credit line, asset verification; Met Open Access search | Only public-domain/CC0 assets; every image must answer who/where/license | asset-pipeline.md |
 | Renderer 0.65 | `references/renderer.md` — `engine/render.py` consumes `aesthete.doc/1` JSON and emits a complete page: vertical/horizontal hero, plate wall, table, essay, form, KPI, swatches; world tokens derive muted/line; no gradients/shadows/radii | The renderer eats a content model; a manifest is an inventory, not content | renderer.md |
+| Content-model scaffold + microcopy 0.75 | `references/scaffold-copy.md` — `engine/scaffold.py` turns a brief into a renderable `aesthete.doc/1` draft (12-world section assembly, deterministic); `engine/copy.py` enforces four microcopy rules (no placeholders, verb-object CTAs, no apologetic errors, auditable) | Draft does not invent facts; image worlds need ≥3 assets in the brief | scaffold-copy.md |
 | Concept cards + wow gate 0.66 | `references/concept-cards.md` — `engine/concept.py` turns a brief into ≥3 distinct-architecture world cards (color/type/skeleton/hero/reasons); `engine/wow.py` enforces four floors: hero, signature interaction, density, module count | Cards offer directions, the user picks; the gate is a floor, not a taste score | concept-cards.md |
 | Semantic visual diff L2 0.67 | `references/visual-diff.md` — `scripts/visual_diff.py` blocks the image, measures color + edge energy, groups regions and classifies them (whole page / color / glyph density / layout), reports size changes; verdict identical/minor/review/major | Describes change, never judges good/bad; captures must share viewport, directory and eager images | visual-diff.md |
 | Pairwise arena L3 0.68 | `references/arena.md` — `engine/arena.py`: blind A/B order, Elo (1200/K32), multi-rater votes, agreement; JSON database is versionable | Aesthetic ground truth is user choice, not model self-scoring; do not rank on few votes | arena.md |
@@ -111,7 +112,7 @@ Principle: **defaults are the product** — these ship as engine output, don't h
 | Color-blind safe sets | `matrix` cross-checks every palette pair under three CVD simulations; `semantic --count` emits a CVD-safe categorical set; `themes`/`theme` list and emit the 11 theme packs (palette + voice + signature) | These are palette-level checks — page-level gates are separate | curation.md |
 | Learn house + profile.json | Accepted designs join the corpus; preferences (theme/bans/registers) apply mechanically | The learning file IS the config file — see "Verdict write-back" section | curation.md |
 
-**Non-goals**: layout systems, image asset generation, print CMYK gamut, typeface selection — this skill only decides and validates color.
+**Non-goals**: whole-page layout architecture and typeface design (the engine ships bounded helpers — `typescale`, layout recipes — but page composition and font choice stay with the caller), image asset generation, print CMYK gamut conversion — the decision this skill owns is color.
 
 ## Six-Step Method
 
