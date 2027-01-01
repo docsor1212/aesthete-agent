@@ -61,6 +61,7 @@ python engine/manifest.py --check   # CI/发版前复算,失败退出 1
 - 0.67:L2 语义视觉 diff 已建——`scripts/visual_diff.py` 区块色差+边缘能量、区域分类(整页/配色/字形密度/版式)、尺寸变化单列;真实页面实测:换 accent=minor,删整节=major。
 - 0.68:L3 成对竞技场 + 用户校准已建——`engine/arena.py` 盲序 A/B、Elo(1200/K32)、多评委投票、一致率;JSON 库可版本化。
 - 0.69:六个新世界已建——cinematic/product/longform/brandbook/docs/event,各一张成品页(w-*.html,1440+390 L1 PASS)+内容模型 JSON;manifest 扩到 12 世界。
+- 0.77:动效系统 2.0 已建——`engine/motion.py`(tokens/reveal/滚动驱动 @supports/元素级 VT 能力检测/reduced-motion)+ `audit_motion` 六条;所有渲染器页自动接入并重渲染(manifest/golden 同步);实测锚点跳过后 reveal 不丢(滚动兜底 hidden=0)。
 - 0.76:端到端编排已建——`engine/build.py` + `cli build`:brief→选世界(概念卡首名并记理由)→scaffold→render→wow/微文案/L1(可选)→`aesthete.build/1` manifest(sha+闸门);实测 build-product L1 p1/p2=0。修复:`engine/copy.py` 遮蔽标准库 copy → 改名 `engine/microcopy.py`。
 - 0.75:内容模型草稿 + 微文案已建——`engine/scaffold.py`(brief→12 世界 `aesthete.doc/1` 草稿,确定性,过 render.validate+wow)与 `engine/microcopy.py`(占位词/泛化 CTA/道歉式错误三条机械规则 + suggest_cta);样张 `scaffold-nocturne.html` 双端 L1 PASS。
 - 0.74:竞技场校准已建——静态盲选投票板(手机可投、localStorage、导出 JSON)+ import 回灌 + calibration(评委一致率/争议对);`docs/demo/arena.html` 六对。
