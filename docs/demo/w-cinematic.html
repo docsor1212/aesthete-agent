@@ -100,6 +100,18 @@ pre.code{margin:0;padding:16px;overflow:auto;border:1px solid var(--line);backgr
   gap:12px;padding:10px clamp(16px,4vw,28px);background:var(--bg);border-top:1px solid var(--ink)}
 .stickybar b{font:600 20px/1.2 "Songti SC","Noto Serif SC","STSong",Georgia,serif;font-variant-numeric:tabular-nums}
 .stickybar span{font:400 12px/1.4 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;color:var(--muted)}
+.chart{margin:0}
+.chart svg{width:100%;height:auto;display:block}
+.ch-ink{fill:var(--ink)} .ch-accent{fill:var(--accent)}
+.ch-soft{fill:color-mix(in oklab,var(--ink) 22%,var(--bg))}
+.ch-axis{stroke:var(--ink);stroke-width:1} .ch-line{stroke:var(--line);stroke-width:1}
+.ch-txt{fill:var(--ink)} .ch-muted{fill:var(--muted)}
+.ch-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:6px 0 0}
+.ch-legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:middle}
+.lg-ink{background:var(--ink)} .lg-accent{background:var(--accent)} .lg-soft{background:color-mix(in oklab,var(--ink) 22%,var(--bg))}
+.ch-data{margin-top:8px;font-family:"SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;color:var(--muted)}
+.ch-data summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:12px}
+.ch-data table{font-size:12px}
 dialog{border:1px solid var(--ink);padding:0;max-width:min(92vw,1000px);width:100%;background:var(--bg);color:var(--ink)}
 dialog img{width:100%;height:auto}
 .dcap{padding:10px 12px;display:flex;justify-content:space-between;gap:12px;font:400 12px/1.6 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace}

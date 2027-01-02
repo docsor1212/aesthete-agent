@@ -38,11 +38,12 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, ROOT)
 
 from engine import kit  # noqa: E402
+from engine import charts as charts_mod  # noqa: E402
 from engine.worlds import WORLDS  # noqa: E402
 
 SCHEMA = "aesthete.doc/1"
 TYPES = {"plates", "table", "essay", "form", "kpis", "swatches", "prose",
-         "columns", "code", "callout", "countdown", "logos"}
+         "columns", "code", "callout", "countdown", "logos", "chart"}
 
 
 def validate(doc):
@@ -93,6 +94,8 @@ def _section_html(s):
         inner = kit.countdown(s.get("items") or [])
     elif t == "logos":
         inner = kit.logos(s.get("items") or [])
+    elif t == "chart":
+        inner = charts_mod.chart(s)
     else:  # prose
         inner = "".join(f"<p class=\"dek\">{kit.esc(p)}</p>" for p in s.get("paras") or [])
     return kit.section(s["id"], s.get("title", ""), s.get("lead", ""), inner, s.get("kicker", ""))
