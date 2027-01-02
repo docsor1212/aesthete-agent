@@ -4,7 +4,7 @@
   "name": "品牌手册",
   "status": "built",
   "source": "docs/demo/w-brandbook.html",
-  "sha256": "264bd3af27cc20d939bf171ed67c5fd4b44d2ad7b05010f47352a0673c01d561",
+  "sha256": "2d81e97547dcf2b6894904d3fa58639f5678f60a32325fb80806662c76381e03",
   "palette": {
     "bg": "#F2F0EA",
     "ink": "#141414",
@@ -18,7 +18,7 @@
   "arch": "swiss",
   "type_voice": "sans-grotesk",
   "type": {
-    "serif": false,
+    "serif": true,
     "sans": true,
     "mono": true,
     "swiss": true,

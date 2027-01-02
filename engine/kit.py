@@ -13,6 +13,7 @@
 """
 import html as _html
 from engine import motion as _motion
+from engine import ui2026 as _ui2026
 
 FONTS = {
     "serif-vertical": '"Songti SC","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","STSong",serif',
@@ -26,6 +27,7 @@ SANS = FONTS["sans-ui"]
 
 
 MOTION_JS = _motion.MOTION_JS
+UI_JS = _ui2026.UI_JS
 
 
 def esc(s):
@@ -245,6 +247,7 @@ label input,label select{{display:block;width:100%;min-height:44px;margin-top:6p
 }}
 @media (prefers-reduced-motion:reduce){{*,*::before,*::after{{animation:none!important;transition:none!important}}}}
 {_motion.MOTION_CSS}
+{_ui2026.UI_CSS}
 {extra}
 {EXTRA.get(world.key, "")}
 """
@@ -353,7 +356,7 @@ def stickbar(price, note, cta, href="#visit"):
             f'<a class="btn" href="{esc(href)}">{esc(cta)}</a></div>')
 
 
-DIALOG = ('<dialog id="lb"><img id="li" alt="" width="1200" height="900">'
+DIALOG = ('<dialog id="lb" closedby="any"><img id="li" alt="" width="1200" height="900">'
           '<div class="dcap"><span id="lc"></span>'
           '<button onclick="document.getElementById(\'lb\').close()">关闭</button></div></dialog>')
 

@@ -183,6 +183,36 @@ label input,label select{display:block;width:100%;min-height:44px;margin-top:6px
 }
 
 
+/* 0.79 modern UI components */
+details.acc{border-top:1px solid var(--line)}
+details.acc:last-of-type{border-bottom:1px solid var(--line)}
+details.acc summary{display:flex;justify-content:space-between;align-items:center;gap:16px;
+  min-height:52px;cursor:pointer;list-style:none;font:500 16px/1.4 "Songti SC","Noto Serif CJK SC","STSong",serif;
+  color:var(--ink)}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary::after{content:"+";font:400 18px/1 "SF Mono",Consolas,monospace;color:var(--muted)}
+details.acc[open] summary::after{content:"–"}
+details.acc .acc-b{padding:0 0 16px;font-size:13px;line-height:1.8;color:var(--muted);max-inline-size:34em}
+.menu-wrap{position:relative;display:inline-block}
+.menu-pop[popover]{border:1px solid var(--ink);background:var(--bg);color:var(--ink);
+  padding:0;min-width:230px;max-width:min(92vw,320px)}
+@supports (anchor-name: --a){
+  .menu-pop[popover]{position-area:bottom span-right;margin:6px 0 0}
+}
+.menu-pop a{display:flex;align-items:center;min-height:44px;padding:0 14px;
+  border-bottom:1px solid var(--line-soft);text-decoration:none;font-size:14px;color:var(--ink)}
+.menu-pop a:last-child{border-bottom:0}
+.menu-pop:not([popover]){display:none}
+.menu-pop[data-fallback-open]{display:block;position:absolute;z-index:30;top:calc(100% + 6px);left:0;
+  min-width:230px;background:var(--bg);border:1px solid var(--ink)}
+@supports (appearance: base-select){
+  select, select::picker(select){appearance:base-select}
+  select::picker(select){border:1px solid var(--ink);background:var(--bg);color:var(--ink)}
+  select option{min-height:44px;padding:8px 10px}
+  select::picker-icon{color:var(--muted)}
+}
+
+
 
 </style></head>
 <body>
@@ -211,7 +241,7 @@ label input,label select{display:block;width:100%;min-height:44px;margin-top:6px
 浮世绘师。九十岁仍在画，自称“画狂老人”。</aside></div></div></section><section id="visit" data-reveal><div class="wrap"><div class="shead"><h2>夜场</h2><p class="dek">每周五 19:00—22:00；五件原作，限 60 人。</p></div><form action="#" method="post"><label for="date">日期<input id="date" name="date" type="date" placeholder="" autocomplete="off"></label><label for="slot">时段<select id="slot" name="slot"><option value="19:00">19:00</option><option value="20:00">20:00</option><option value="21:00">21:00</option></select></label><label for="name">姓名<input id="name" name="name" type="text" placeholder="怎么称呼" autocomplete="name"></label><label for="email">邮箱<input id="email" name="email" type="email" placeholder="用于接收确认" autocomplete="email"></label><button class="btn" type="submit" style="grid-column:1/-1;justify-self:start">预约夜场</button></form></div></section></main>
 
 <footer class="wrap" style="padding-block:26px;border-top:1px solid var(--line);font:400 12px/1.7 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;color:var(--muted)">NOCTURNE / 引擎渲染样张 · 2026 · 图像：The Metropolitan Museum of Art, Open Access（公有领域）</footer>
-<dialog id="lb"><img id="li" alt="" width="1200" height="900"><div class="dcap"><span id="lc"></span><button onclick="document.getElementById('lb').close()">关闭</button></div></dialog>
+<dialog id="lb" closedby="any"><img id="li" alt="" width="1200" height="900"><div class="dcap"><span id="lc"></span><button onclick="document.getElementById('lb').close()">关闭</button></div></dialog>
 <script>
 const lb=document.getElementById('lb'), li=document.getElementById('li'), lc=document.getElementById('lc');
 function openLb(el){
@@ -243,6 +273,20 @@ lb.addEventListener('click',e=>{ if(e.target===lb) lb.close(); });
   }
   revealInView();
   window.addEventListener('scroll', function(){ requestAnimationFrame(revealInView); }, {passive:true});
+})();
+
+
+(function(){
+  if ('popover' in HTMLElement.prototype) return;
+  document.querySelectorAll('[popovertarget]').forEach(function(btn){
+    var el=document.getElementById(btn.getAttribute('popovertarget')); if(!el) return;
+    el.removeAttribute('popover');
+    btn.addEventListener('click', function(){ el.toggleAttribute('data-fallback-open'); });
+    document.addEventListener('click', function(e){
+      if (el.getAttribute('data-fallback-open')!==null && !el.contains(e.target) && e.target!==btn)
+        el.removeAttribute('data-fallback-open');
+    });
+  });
 })();
 </script>
 </body></html>

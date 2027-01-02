@@ -4,7 +4,7 @@
   "name": "产品 / 电商",
   "status": "built",
   "source": "docs/demo/w-product.html",
-  "sha256": "b392f103bb4b26413f92c1242c673d27a9585d966069bd6150fc58406aaa6e74",
+  "sha256": "6cc439a33ec9376e8d352d42ab9c29b2f8cc62299ede101bda63a863c9107472",
   "palette": {
     "bg": "#F5F1EA",
     "ink": "#1B1A18",
@@ -18,7 +18,7 @@
   "arch": "paper-ink",
   "type_voice": "sans-ui",
   "type": {
-    "serif": false,
+    "serif": true,
     "sans": true,
     "mono": true,
     "swiss": false,

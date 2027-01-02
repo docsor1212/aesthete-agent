@@ -39,11 +39,13 @@ sys.path.insert(0, ROOT)
 
 from engine import kit  # noqa: E402
 from engine import charts as charts_mod  # noqa: E402
+from engine import ui2026 as ui_mod  # noqa: E402
 from engine.worlds import WORLDS  # noqa: E402
 
 SCHEMA = "aesthete.doc/1"
 TYPES = {"plates", "table", "essay", "form", "kpis", "swatches", "prose",
-         "columns", "code", "callout", "countdown", "logos", "chart"}
+         "columns", "code", "callout", "countdown", "logos", "chart",
+         "accordion", "menu"}
 
 
 def validate(doc):
@@ -96,6 +98,11 @@ def _section_html(s):
         inner = kit.logos(s.get("items") or [])
     elif t == "chart":
         inner = charts_mod.chart(s)
+    elif t == "accordion":
+        inner = ui_mod.accordion(s.get("items") or [], s.get("name") or ("acc-" + str(s.get("id", "x"))))
+    elif t == "menu":
+        inner = ui_mod.popover_menu(s.get("label", "资源 ▾"), s.get("items") or [],
+                                    s.get("menu_id") or ("m-" + str(s.get("id", "x"))))
     else:  # prose
         inner = "".join(f"<p class=\"dek\">{kit.esc(p)}</p>" for p in s.get("paras") or [])
     return kit.section(s["id"], s.get("title", ""), s.get("lead", ""), inner, s.get("kicker", ""))
@@ -130,7 +137,8 @@ def render(doc):
 <footer class="wrap" style="padding-block:26px;border-top:1px solid var(--line);font:400 12px/1.7 {kit.MONO};color:var(--muted)">{footer}</footer>
 {kit.DIALOG}
 <script>{kit.LIGHTBOX}
-{kit.MOTION_JS}</script>
+{kit.MOTION_JS}
+{kit.UI_JS}</script>
 </body></html>"""
 
 

@@ -4,7 +4,7 @@
   "name": "文档 / 知识库",
   "status": "built",
   "source": "docs/demo/w-docs.html",
-  "sha256": "3b2d2e731c7416f773a8e2b460f898b9cb55be2ef6dcc20e2bb3ac48d2421ecd",
+  "sha256": "73d55d688f8c592495f04f749c107e9f2574005d158867a1854e6c9742a2a3a5",
   "palette": {
     "bg": "#F6F5F1",
     "ink": "#1A1C1E",
@@ -18,7 +18,7 @@
   "arch": "paper-ink",
   "type_voice": "sans-ui",
   "type": {
-    "serif": false,
+    "serif": true,
     "sans": true,
     "mono": true,
     "swiss": false,

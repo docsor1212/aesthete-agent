@@ -183,6 +183,36 @@ label input,label select{display:block;width:100%;min-height:44px;margin-top:6px
 }
 
 
+/* 0.79 modern UI components */
+details.acc{border-top:1px solid var(--line)}
+details.acc:last-of-type{border-bottom:1px solid var(--line)}
+details.acc summary{display:flex;justify-content:space-between;align-items:center;gap:16px;
+  min-height:52px;cursor:pointer;list-style:none;font:500 16px/1.4 "Songti SC","Noto Serif CJK SC","STSong",serif;
+  color:var(--ink)}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary::after{content:"+";font:400 18px/1 "SF Mono",Consolas,monospace;color:var(--muted)}
+details.acc[open] summary::after{content:"–"}
+details.acc .acc-b{padding:0 0 16px;font-size:13px;line-height:1.8;color:var(--muted);max-inline-size:34em}
+.menu-wrap{position:relative;display:inline-block}
+.menu-pop[popover]{border:1px solid var(--ink);background:var(--bg);color:var(--ink);
+  padding:0;min-width:230px;max-width:min(92vw,320px)}
+@supports (anchor-name: --a){
+  .menu-pop[popover]{position-area:bottom span-right;margin:6px 0 0}
+}
+.menu-pop a{display:flex;align-items:center;min-height:44px;padding:0 14px;
+  border-bottom:1px solid var(--line-soft);text-decoration:none;font-size:14px;color:var(--ink)}
+.menu-pop a:last-child{border-bottom:0}
+.menu-pop:not([popover]){display:none}
+.menu-pop[data-fallback-open]{display:block;position:absolute;z-index:30;top:calc(100% + 6px);left:0;
+  min-width:230px;background:var(--bg);border:1px solid var(--ink)}
+@supports (appearance: base-select){
+  select, select::picker(select){appearance:base-select}
+  select::picker(select){border:1px solid var(--ink);background:var(--bg);color:var(--ink)}
+  select option{min-height:44px;padding:8px 10px}
+  select::picker-icon{color:var(--muted)}
+}
+
+
 
 h1{{font-size:clamp(64px,10vw,150px);letter-spacing:-.02em;line-height:.95}}
 .logos{{border-top:3px solid var(--ink)}}
@@ -194,7 +224,7 @@ h1{{font-size:clamp(64px,10vw,150px);letter-spacing:-.02em;line-height:.95}}
 <p class="dek">一份最小品牌手册：标志、色板、字阶、用法。规则越少，执行越一致。</p><div class="hmeta"></div></div></header><section id="logos" data-reveal><div class="wrap"><div class="shead"><h2>标志</h2><p class="dek">标志只有一个字标，不加图形。</p></div><div class="logos"><div class="logo">AESTHETE<small>主字标 / 全大写</small></div><div class="logo">Aesthete<small>标题 / 首字母大写</small></div><div class="logo">æ<small>社交头像 / 单字</small></div><div class="logo">AES<small>小尺寸 / 三字母</small></div><div class="logo">a.<small>印章 / 句点</small></div><div class="logo">A—<small>分隔符 / 破折号</small></div></div></div></section><section id="color" data-reveal><div class="wrap"><div class="shead"><h2>色板</h2><p class="dek">三角色：纸、墨、一个强调。</p></div><div class="swatches"><span class="sw"><i style="background:#F2F0EA"></i>纸 #F2F0EA</span><span class="sw"><i style="background:#141414"></i>墨 #141414</span><span class="sw"><i style="background:#1F3FBF"></i>强调 #1F3FBF</span><span class="sw"><i style="background:#C9CCD2"></i>线 #C9CCD2</span><span class="sw"><i style="background:#5F6670"></i>雾 #5F6670</span></div></div></section><section id="type" data-reveal><div class="wrap"><div class="shead"><h2>字阶</h2><p class="dek">五档，不再增加。</p></div><div class="tbl"><table><thead><tr><th>层级</th><th>字号</th><th>行高</th><th>用途</th></tr></thead><tbody><tr><td class="num" data-label="层级">Display</td><td data-label="字号">76</td><td data-label="行高">0.95</td><td data-label="用途">标题</td></tr><tr><td class="num" data-label="层级">H1</td><td data-label="字号">44</td><td data-label="行高">1.05</td><td data-label="用途">页面主标</td></tr><tr><td class="num" data-label="层级">H2</td><td data-label="字号">28</td><td data-label="行高">1.15</td><td data-label="用途">章节</td></tr><tr><td class="num" data-label="层级">Body</td><td data-label="字号">15</td><td data-label="行高">1.7</td><td data-label="用途">正文</td></tr><tr><td class="num" data-label="层级">Meta</td><td data-label="字号">12</td><td data-label="行高">1.4</td><td data-label="用途">图注 / 标签</td></tr></tbody></table></div></div></section><section id="rules" data-reveal><div class="wrap"><div class="shead"><h2>用法</h2></div><p class="dek">标志四周至少留一个字高的空白；不要加描边、阴影、渐变。</p><p class="dek">强调色只用于一个动作或一个数据点；大面积底色只用纸色。</p><p class="dek">标题左对齐；不要居中三卡；不要圆角卡片；不要用第二套无衬线。</p><p class="dek">所有数字用 tabular；所有中文标点用全角；行长不超过 34em。</p></div></section></main>
 
 <footer class="wrap" style="padding-block:26px;border-top:1px solid var(--line);font:400 12px/1.7 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;color:var(--muted)">BRANDBOOK / AESTHETE 2026 · 演示规范</footer>
-<dialog id="lb"><img id="li" alt="" width="1200" height="900"><div class="dcap"><span id="lc"></span><button onclick="document.getElementById('lb').close()">关闭</button></div></dialog>
+<dialog id="lb" closedby="any"><img id="li" alt="" width="1200" height="900"><div class="dcap"><span id="lc"></span><button onclick="document.getElementById('lb').close()">关闭</button></div></dialog>
 <script>
 const lb=document.getElementById('lb'), li=document.getElementById('li'), lc=document.getElementById('lc');
 function openLb(el){
@@ -226,6 +256,20 @@ lb.addEventListener('click',e=>{ if(e.target===lb) lb.close(); });
   }
   revealInView();
   window.addEventListener('scroll', function(){ requestAnimationFrame(revealInView); }, {passive:true});
+})();
+
+
+(function(){
+  if ('popover' in HTMLElement.prototype) return;
+  document.querySelectorAll('[popovertarget]').forEach(function(btn){
+    var el=document.getElementById(btn.getAttribute('popovertarget')); if(!el) return;
+    el.removeAttribute('popover');
+    btn.addEventListener('click', function(){ el.toggleAttribute('data-fallback-open'); });
+    document.addEventListener('click', function(e){
+      if (el.getAttribute('data-fallback-open')!==null && !el.contains(e.target) && e.target!==btn)
+        el.removeAttribute('data-fallback-open');
+    });
+  });
 })();
 </script>
 </body></html>

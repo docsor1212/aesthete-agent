@@ -61,6 +61,7 @@ python engine/manifest.py --check   # CI/发版前复算,失败退出 1
 - 0.67:L2 语义视觉 diff 已建——`scripts/visual_diff.py` 区块色差+边缘能量、区域分类(整页/配色/字形密度/版式)、尺寸变化单列;真实页面实测:换 accent=minor,删整节=major。
 - 0.68:L3 成对竞技场 + 用户校准已建——`engine/arena.py` 盲序 A/B、Elo(1200/K32)、多评委投票、一致率;JSON 库可版本化。
 - 0.69:六个新世界已建——cinematic/product/longform/brandbook/docs/event,各一张成品页(w-*.html,1440+390 L1 PASS)+内容模型 JSON;manifest 扩到 12 世界。
+- 0.79:现代 UI 组件已建——`engine/ui2026.py`(details name/popover+anchor 定位 @supports/fallback base-select/dialog closedby)+ `audit_ui2026` 三守卫;`ui-2026.html` 双端 L1 PASS(lint P0/P1=0, popover 实测锚定按钮上方翻转)。
 - 0.78:图表语法 2.0 已建——`engine/charts.py` 五变体(bar/stacked/scatter/heatmap/waterfall)+渲染器 `chart` section;直标/HTML legend/role=img+title/desc/details 数据表;`charts-2026.html` 双端 L1 PASS(修 SVG 长标签 overflow:轴名图例移 HTML)。
 - 0.77:动效系统 2.0 已建——`engine/motion.py`(tokens/reveal/滚动驱动 @supports/元素级 VT 能力检测/reduced-motion)+ `audit_motion` 六条;所有渲染器页自动接入并重渲染(manifest/golden 同步);实测锚点跳过后 reveal 不丢(滚动兜底 hidden=0)。
 - 0.76:端到端编排已建——`engine/build.py` + `cli build`:brief→选世界(概念卡首名并记理由)→scaffold→render→wow/微文案/L1(可选)→`aesthete.build/1` manifest(sha+闸门);实测 build-product L1 p1/p2=0。修复:`engine/copy.py` 遮蔽标准库 copy → 改名 `engine/microcopy.py`。

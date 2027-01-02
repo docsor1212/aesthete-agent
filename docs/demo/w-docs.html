@@ -183,6 +183,36 @@ label input,label select{display:block;width:100%;min-height:44px;margin-top:6px
 }
 
 
+/* 0.79 modern UI components */
+details.acc{border-top:1px solid var(--line)}
+details.acc:last-of-type{border-bottom:1px solid var(--line)}
+details.acc summary{display:flex;justify-content:space-between;align-items:center;gap:16px;
+  min-height:52px;cursor:pointer;list-style:none;font:500 16px/1.4 "Songti SC","Noto Serif CJK SC","STSong",serif;
+  color:var(--ink)}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary::after{content:"+";font:400 18px/1 "SF Mono",Consolas,monospace;color:var(--muted)}
+details.acc[open] summary::after{content:"–"}
+details.acc .acc-b{padding:0 0 16px;font-size:13px;line-height:1.8;color:var(--muted);max-inline-size:34em}
+.menu-wrap{position:relative;display:inline-block}
+.menu-pop[popover]{border:1px solid var(--ink);background:var(--bg);color:var(--ink);
+  padding:0;min-width:230px;max-width:min(92vw,320px)}
+@supports (anchor-name: --a){
+  .menu-pop[popover]{position-area:bottom span-right;margin:6px 0 0}
+}
+.menu-pop a{display:flex;align-items:center;min-height:44px;padding:0 14px;
+  border-bottom:1px solid var(--line-soft);text-decoration:none;font-size:14px;color:var(--ink)}
+.menu-pop a:last-child{border-bottom:0}
+.menu-pop:not([popover]){display:none}
+.menu-pop[data-fallback-open]{display:block;position:absolute;z-index:30;top:calc(100% + 6px);left:0;
+  min-width:230px;background:var(--bg);border:1px solid var(--ink)}
+@supports (appearance: base-select){
+  select, select::picker(select){appearance:base-select}
+  select::picker(select){border:1px solid var(--ink);background:var(--bg);color:var(--ink)}
+  select option{min-height:44px;padding:8px 10px}
+  select::picker-icon{color:var(--muted)}
+}
+
+
 
 .dek{{max-inline-size:40em}}
 pre.code{{margin:14px 0}}
@@ -197,7 +227,7 @@ python engine/wow.py doc.json
 python scripts/visual_diff.py base.png current.png</code></pre></div></section><section id="note" data-reveal><div class="wrap"><div class="shead"><h2>注意</h2></div><div class="callout"><b>先内容，后版式</b><p>不要先选模板再塞字。先写清楚这一页要说什么，再由世界决定怎么说；顺序反过来，页面就会长得一样。</p></div></div></section></main>
 
 <footer class="wrap" style="padding-block:26px;border-top:1px solid var(--line);font:400 12px/1.7 "SF Mono","JetBrains Mono",Consolas,"PingFang SC","Microsoft YaHei",monospace;color:var(--muted)">DOCS / 世界引擎 · 2026 · 演示文档</footer>
-<dialog id="lb"><img id="li" alt="" width="1200" height="900"><div class="dcap"><span id="lc"></span><button onclick="document.getElementById('lb').close()">关闭</button></div></dialog>
+<dialog id="lb" closedby="any"><img id="li" alt="" width="1200" height="900"><div class="dcap"><span id="lc"></span><button onclick="document.getElementById('lb').close()">关闭</button></div></dialog>
 <script>
 const lb=document.getElementById('lb'), li=document.getElementById('li'), lc=document.getElementById('lc');
 function openLb(el){
@@ -229,6 +259,20 @@ lb.addEventListener('click',e=>{ if(e.target===lb) lb.close(); });
   }
   revealInView();
   window.addEventListener('scroll', function(){ requestAnimationFrame(revealInView); }, {passive:true});
+})();
+
+
+(function(){
+  if ('popover' in HTMLElement.prototype) return;
+  document.querySelectorAll('[popovertarget]').forEach(function(btn){
+    var el=document.getElementById(btn.getAttribute('popovertarget')); if(!el) return;
+    el.removeAttribute('popover');
+    btn.addEventListener('click', function(){ el.toggleAttribute('data-fallback-open'); });
+    document.addEventListener('click', function(e){
+      if (el.getAttribute('data-fallback-open')!==null && !el.contains(e.target) && e.target!==btn)
+        el.removeAttribute('data-fallback-open');
+    });
+  });
 })();
 </script>
 </body></html>

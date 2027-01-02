@@ -4,7 +4,7 @@
   "name": "活动 / 会议",
   "status": "built",
   "source": "docs/demo/w-event.html",
-  "sha256": "d27961aef9a2c641da9885ac9231beef711a1618a5b3f7252a64557c7cf12f1f",
+  "sha256": "f0b47ba71f4a35863efb829931aff272942d4228a7c15794769e76ccd3033900",
   "palette": {
     "bg": "#12151C",
     "ink": "#ECE7DC",
@@ -18,7 +18,7 @@
   "arch": "color-field",
   "type_voice": "sans-grotesk",
   "type": {
-    "serif": false,
+    "serif": true,
     "sans": true,
     "mono": true,
     "swiss": true,
